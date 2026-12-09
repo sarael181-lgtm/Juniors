@@ -1,0 +1,6 @@
+{
+  "_note": "Placeholders. Mobile = discovery, networking, updates. Desktop = creation, development, project management.",
+  "breakpoints": { "mobile": "TBD", "desktop": "TBD" },
+  "spacing": { "xs": "TBD", "sm": "TBD", "md": "TBD", "lg": "TBD", "xl": "TBD" },
+  "radius":  { "sm": "TBD", "md": "TBD", "lg": "TBD", "full": "9999px" }
+}
