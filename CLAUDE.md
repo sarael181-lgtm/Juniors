@@ -1,6 +1,6 @@
 # Junior (Jr.) — Design Project
 
-Several designers work on this project **in parallel**. These rules exist to prevent collisions. Follow them.
+Three designers (number to be confirmed) work on this project **in parallel**, in one shared Figma file. These rules exist to prevent collisions. Follow them.
 
 ## Product
 Junior (Jr.) is a digital platform connecting students and juniors with industry through hands-on work: self-initiated projects, shared projects, mentoring, and real company briefs. The idea: *create* opportunities instead of only searching for them.
@@ -11,6 +11,11 @@ Junior (Jr.) is a digital platform connecting students and juniors with industry
 - **Tone:** young, bold, optimistic, energetic, challenges conventions.
 - **Platforms:** mobile (discovery, networking, updates) + desktop (creating, developing, managing projects).
 - **Stage:** product definition, wireframes, brand identity formation. The screen list reflects product direction, not necessarily screens already designed.
+
+## Figma file
+[Masterclass Digital Products 2026](https://www.figma.com/design/r6aossGhr5J8onYcJJGnSZ/Masterclass-Digital-Products-2026)
+
+Figma file key: `r6aossGhr5J8onYcJJGnSZ`. Use this file for all Junior screens and the shared library.
 
 ## Repo structure
 ```
@@ -32,6 +37,14 @@ CLAUDE.md
 7. **Branches:** one branch per designer/screen (e.g. `design/profile`). Small, frequent commits. Pull/rebase from main before starting work.
 8. **Don't rename or move** screen folders or token keys without group agreement — other files reference them.
 
+## Figma working rules
+- **One Figma page per screen** (named like the folder, e.g. `02-profile`). Work only on your own page; a separate page (or section) holds the shared components and variables.
+- **Components + Auto Layout everywhere.** No loose, manually-positioned groups. Build with components and variants; use Auto Layout and constraints so mobile and desktop both hold up.
+- **Layer naming:** meaningful English names (`Card / Opportunity`, `Header`, `CTA`), never `Frame 1234` or `Rectangle 5`.
+- **Use variables/styles only** (colors, text, spacing) — mapped to `design-system/tokens/`. No raw hex values or detached styles.
+- **Never overwrite or delete a teammate's work.** Don't edit components or frames you don't own. For shared components: duplicate to test, then propose the change to the group. Use branches in Figma for risky changes.
+- Keep the file tidy: remove leftover drafts, mark work-in-progress clearly (e.g. a 🚧 prefix on the section), and leave comments for questions instead of editing others' frames.
+
 ## Design conventions
 - **Language & direction:** Hebrew, **RTL** by default. Verify mirrored layouts, icons and alignment. Latin text (Junior, Jr., Just Jr. It.) must sit well inside RTL text.
 - **Font:** Ploni ML v2 AAA. Don't introduce other typefaces.
@@ -43,4 +56,4 @@ CLAUDE.md
 - [ ] Brand color palette (all colors in `colors.json` are `#TBD`)
 - [ ] Type scale sizes/weights
 - [ ] Spacing, radius, breakpoints
-- [ ] Figma file link and screen/component ownership
+- [ ] Screen/component ownership per designer (names + how many designers: 3?)
