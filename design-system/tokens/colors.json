@@ -1,0 +1,21 @@
+{
+  "_note": "PLACEHOLDER VALUES. Brand palette not yet defined. Replace values only here; keep key names stable so screens don't break. Update the matching Figma variables in the same commit.",
+  "brand": {
+    "primary":   { "value": "#TBD", "role": "Main brand color, primary CTAs" },
+    "secondary": { "value": "#TBD", "role": "Accents, highlights" },
+    "accent":    { "value": "#TBD", "role": "Energetic emphasis (Just Jr. It. moments)" }
+  },
+  "neutral": {
+    "900": { "value": "#TBD", "role": "Primary text" },
+    "700": { "value": "#TBD", "role": "Secondary text" },
+    "300": { "value": "#TBD", "role": "Borders, dividers" },
+    "100": { "value": "#TBD", "role": "Subtle backgrounds" },
+    "0":   { "value": "#TBD", "role": "Surface / white" }
+  },
+  "feedback": {
+    "success": { "value": "#TBD" },
+    "warning": { "value": "#TBD" },
+    "error":   { "value": "#TBD" },
+    "info":    { "value": "#TBD" }
+  }
+}

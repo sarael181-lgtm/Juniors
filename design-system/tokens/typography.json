@@ -1,0 +1,16 @@
+{
+  "fontFamily": {
+    "primary": "Ploni ML v2 AAA",
+    "fallback": "Arial, sans-serif"
+  },
+  "direction": "rtl",
+  "_note": "Sizes/weights below are placeholders. Confirm available Ploni weights and finalize the scale.",
+  "scale": {
+    "display":  { "size": "TBD", "weight": "TBD", "lineHeight": "TBD" },
+    "h1":       { "size": "TBD", "weight": "TBD", "lineHeight": "TBD" },
+    "h2":       { "size": "TBD", "weight": "TBD", "lineHeight": "TBD" },
+    "h3":       { "size": "TBD", "weight": "TBD", "lineHeight": "TBD" },
+    "body":     { "size": "TBD", "weight": "TBD", "lineHeight": "TBD" },
+    "caption":  { "size": "TBD", "weight": "TBD", "lineHeight": "TBD" }
+  }
+}
