@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jr. — מסך בית (ניסוי)</title>
+<style>
+  /* EXPERIMENT ONLY: brand tokens in design-system/tokens/ are still #TBD,
+     so these are temporary local placeholders — replace with real tokens once defined. */
+  :root {
+    --brand-primary: #2f5bff;
+    --brand-accent: #ffd400;
+    --neutral-900: #14161f;
+    --neutral-700: #4a4f60;
+    --neutral-300: #d9dce5;
+    --neutral-100: #f4f5f9;
+    --neutral-0: #ffffff;
+    --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px;
+    --radius-md: 16px; --radius-full: 9999px;
+    --font-primary: "Ploni ML v2 AAA", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--font-primary);
+    background: var(--neutral-100); color: var(--neutral-900);
+  }
+  main { max-width: 960px; margin: 0 auto; padding: var(--space-xl) var(--space-md); }
+  header h1 { font-size: 2.5rem; margin: 0 0 var(--space-sm); line-height: 1.2; }
+  header h1 span { color: var(--brand-primary); }
+  header p { margin: 0 0 var(--space-xl); color: var(--neutral-700); font-size: 1.2rem; }
+  .cards { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--neutral-0); border: 1px solid var(--neutral-300);
+    border-radius: var(--radius-md); padding: var(--space-lg);
+  }
+  .card h2 { margin: 0 0 var(--space-sm); font-size: 1.3rem; }
+  .card p { margin: 0; color: var(--neutral-700); line-height: 1.5; }
+  .cta {
+    display: inline-block; margin-top: var(--space-xl); padding: 14px 32px;
+    background: var(--brand-primary); color: var(--neutral-0); border: 0;
+    border-radius: var(--radius-full); font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+  }
+  .cta:hover { background: var(--neutral-900); }
+  .back { display: block; margin-top: var(--space-lg); color: var(--neutral-700); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Just <span dir="ltr">Jr.</span> It.</h1>
+    <p>לא מחכים להזדמנות. יוצרים אותה.</p>
+  </header>
+  <section class="cards" aria-label="הזדמנויות">
+    <article class="card">
+      <h2>יוזמה משלי</h2>
+      <p>יש לך רעיון? פותחים פרויקט, מגייסים צוות ומתחילים לעבוד.</p>
+    </article>
+    <article class="card">
+      <h2>ליווי ממנטורים</h2>
+      <p>אנשי מקצוע מהתעשייה שמלווים אותך צעד אחרי צעד.</p>
+    </article>
+    <article class="card">
+      <h2>בריפים של חברות</h2>
+      <p>אתגרים אמיתיים מהשטח – ניסיון שאפשר לשים בקורות חיים.</p>
+    </article>
+  </section>
+  <button class="cta" type="button">בואו נתחיל</button>
+  <a class="back" href="../../">← חזרה לכל המסכים</a>
+</main>
+</body>
+</html>
