@@ -6,15 +6,19 @@
 <title>Jr. — מסך בית (ניסוי)</title>
 <style>
   /* EXPERIMENT ONLY: brand tokens in design-system/tokens/ are still #TBD,
-     so these are temporary local placeholders — replace with real tokens once defined. */
+     so these are temporary local placeholders — replace with real tokens once defined.
+     DARK MODE: neutral scale is inverted (900 = lightest text, 0 = darkest surface). */
   :root {
-    --brand-primary: #2f5bff;
+    color-scheme: dark;
+    --brand-primary: #6b8bff;
+    --brand-primary-hover: #8fa7ff;
+    --on-brand-primary: #0b0d14;
     --brand-accent: #ffd400;
-    --neutral-900: #14161f;
-    --neutral-700: #4a4f60;
-    --neutral-300: #d9dce5;
-    --neutral-100: #f4f5f9;
-    --neutral-0: #ffffff;
+    --neutral-900: #f2f3f7;
+    --neutral-700: #a9aebd;
+    --neutral-300: #2c3040;
+    --neutral-100: #0f1118;
+    --neutral-0: #181b25;
     --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px;
     --radius-md: 16px; --radius-full: 9999px;
     --font-primary: "Ploni ML v2 AAA", Arial, sans-serif;
@@ -37,10 +41,10 @@
   .card p { margin: 0; color: var(--neutral-700); line-height: 1.5; }
   .cta {
     display: inline-block; margin-top: var(--space-xl); padding: 14px 32px;
-    background: var(--brand-primary); color: var(--neutral-0); border: 0;
+    background: var(--brand-primary); color: var(--on-brand-primary); border: 0;
     border-radius: var(--radius-full); font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer;
   }
-  .cta:hover { background: var(--neutral-900); }
+  .cta:hover { background: var(--brand-primary-hover); }
   .back { display: block; margin-top: var(--space-lg); color: var(--neutral-700); }
 </style>
 </head>
