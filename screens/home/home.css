@@ -1,0 +1,72 @@
+/* Home (experiment). Tokens only — see src/styles/tokens.css. */
+.home {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.home header h1 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-h1-size);
+  font-weight: var(--text-h1-weight);
+  line-height: var(--text-h1-line-height);
+}
+
+.home header h1 span {
+  color: var(--color-brand-primary);
+}
+
+.home header p {
+  margin: 0 0 var(--space-xl);
+  color: var(--color-neutral-700);
+  font-size: var(--text-h3-size);
+}
+
+.home-cards {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.home-card {
+  padding: var(--space-lg);
+  background: var(--color-neutral-0);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-md);
+}
+
+.home-card h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-h3-size);
+  font-weight: var(--text-h3-weight);
+}
+
+.home-card p {
+  margin: 0;
+  color: var(--color-neutral-700);
+  line-height: var(--text-body-line-height);
+}
+
+.home-cta {
+  display: inline-block;
+  margin-top: var(--space-xl);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-brand-primary);
+  color: var(--color-neutral-0);
+  border: 0;
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-size: var(--text-h3-size);
+  font-weight: var(--text-h3-weight);
+  cursor: pointer;
+}
+
+.home-cta:hover {
+  background: var(--color-neutral-900);
+}
+
+.home-back {
+  display: block;
+  margin-top: var(--space-lg);
+  color: var(--color-neutral-700);
+}
