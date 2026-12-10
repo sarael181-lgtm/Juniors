@@ -11,4 +11,3 @@ Experiment to verify shared work + GitHub Pages. Not the official home screen â€
 
 ## Notes
 - Colors/spacing are temporary local placeholders (design tokens are still `#TBD`).
-- Dark mode: the screen now uses a dark palette (inverted neutral scale, lighter brand blue for contrast). Still local placeholders until the real tokens exist.
