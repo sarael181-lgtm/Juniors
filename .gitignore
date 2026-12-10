@@ -1,1 +1,10 @@
 _site/
+node_modules/
+dist/
+# Generated from design-system/tokens/*.json by `npm run tokens`
+src/styles/tokens.css
+# Local Claude session logs (private to your Mac)
+.workspace/
+.claude/settings.local.json
+.claude/worktrees/
+.DS_Store
