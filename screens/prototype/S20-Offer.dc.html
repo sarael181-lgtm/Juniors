@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>20 · Offer support</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+*{text-wrap:pretty}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#F8F8FA">
+<header style="position:absolute;left:24px;right:24px;top:20px;height:48px;display:flex;align-items:center;justify-content:space-between;z-index:20">
+  <div style="display:flex;align-items:center;gap:12px;width:330px"><a href="S19b-Initiative.dc.html" class="ib" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 6l12 12M18 6 6 18"></path></svg></a><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Offer support to Still Good</span><span style="font-size:12px;color:#63615F">Arbel Kitchen</span></div></div>
+  <ol aria-label="Steps" style="display:flex;align-items:center;gap:6px;padding:4px;background:#fff;border:1px solid #E2E2E2;border-radius:999px;font-size:13.5px;font-weight:500"><li aria-current="step" style="display:flex;align-items:center;gap:9px;padding:0 20px 0 16px;height:40px;background:#16171D;color:#fff;border-radius:999px;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg>Build the offer</li><li title="Sent" aria-label="Step 2, Sent" style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#B5B5B5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"></path></svg></li></ol>
+  <div style="width:330px;display:flex;justify-content:flex-end;gap:8px"><a href="S19b-Initiative.dc.html" class="btn bs" style="height:40px;padding:0 18px;font-weight:500">Save &amp; exit</a></div>
+</header><div class="card" style="position:absolute;left:120px;top:96px;width:780px;bottom:24px;border-radius:22px;overflow:hidden">
+ <div class="scroll" style="position:absolute;inset:0 0 78px 0;padding:40px 44px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px"><div><p class="over">Offer draft · from Arbel Kitchen</p><h1 style="font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.019em;margin-top:8px">Support for Still Good</h1><p style="font-size:14px;color:#4A4947;margin-top:6px">Goes to Maya, Roni and Tal together.</p></div><span style="display:inline-flex"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:0px"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:-6px"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:-6px"></span></div>
+  <p class="over" style="margin-top:28px;padding-top:24px;border-top:1px solid #EBEBEB">Why you’re interested</p>
+  <p style="font-size:15px;line-height:23px;margin-top:10px;padding-left:14px;border-left:2px solid #8EAFF5">“Our Fresh Box line has the same problem you describe. If your tag works, it could clip onto our lids. I’d like to help you test it properly.”</p>
+  <p class="over" style="margin-top:32px">On the table</p>
+  <ul style="margin-top:10px"><sc-for list="{{items}}" as="it" hint-placeholder-count="3"><li class="in" style="display:flex;gap:12px;align-items:center;padding:16px 0;border-top:1px solid #EBEBEB"><span style="flex:1"><span style="display:block;font-size:14.5px;font-weight:600">{{it.t}}</span><span style="display:block;font-size:12.5px;color:#63615F;margin-top:2px">{{it.d}}</span></span><span class="tag" style="background:{{it.bg}};color:{{it.fg}}">{{it.s}}</span></li></sc-for></ul>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);padding-top:24px;border-top:1px solid #EBEBEB"><div style="padding:0 20px 0 0px;"><p class="over">First step</p><p style="font-size:14px;line-height:20px;margin-top:8px">A 30-minute intro call</p></div><div style="padding:0 20px 0 20px;border-left:1px solid #EBEBEB"><p class="over">In return</p><p style="font-size:14px;line-height:20px;margin-top:8px">A monthly update and a demo once it&nbsp;works</p></div><div style="padding:0 20px 0 20px;border-left:1px solid #EBEBEB"><p class="over">Money &amp; ownership</p><p style="font-size:14px;line-height:20px;margin-top:8px">None. The idea stays with the&nbsp;team</p></div></div>
+ </div>
+ <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 28px 16px 44px;border-top:1px solid #EBEBEB;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)"><p style="flex:1;font-size:14.5px;font-weight:600">Ready to send?</p><button class="btn bs">Preview as the team</button><a href="S21-Connections.dc.html" class="btn bp">Send offer<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"></path></svg></a></div>
+</div><aside class="card panelin" style="position:absolute;right:24px;top:84px;bottom:24px;width:400px;border-radius:22px;padding:28px;overflow:hidden">
+ <h2 style="font-size:22px;line-height:28px;font-weight:600;letter-spacing:-0.015em">What could help this team?</h2>
+ <p style="font-size:13.5px;color:#63615F;margin-top:6px">Matched to what Still Good asked industry&nbsp;for.</p>
+ <div style="display:flex;flex-direction:column;margin-top:22px;border-bottom:1px solid #EBEBEB"><button onClick="{{c0}}" role="checkbox" aria-checked="{{a0}}" style="width:100%;text-align:left;display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid #EBEBEB"><span style="width:22px;height:22px;border-radius:6px;background:{{k0}};border:1.5px solid {{kb0}};flex:none;display:grid;place-items:center;color:#fff;margin-top:1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span><div style="flex:1"><p style="font-size:14px;font-weight:600">Food-safety sessions with Amir</p><p style="font-size:12.5px;color:#4A4947;margin-top:2px">Arbel’s food-safety lead, two sessions</p><p style="font-size:12px;color:#63615F;margin-top:8px">Matches their ask · food-safety know-how</p></div></button><button onClick="{{c1}}" role="checkbox" aria-checked="{{a1}}" style="width:100%;text-align:left;display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid #EBEBEB"><span style="width:22px;height:22px;border-radius:6px;background:{{k1}};border:1.5px solid {{kb1}};flex:none;display:grid;place-items:center;color:#fff;margin-top:1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span><div style="flex:1"><p style="font-size:14px;font-weight:600">A lab day in Holon</p><p style="font-size:12.5px;color:#4A4947;margin-top:2px">Test the tag on real food samples</p><p style="font-size:12px;color:#63615F;margin-top:8px">Matches their ask · a lab to test on real food</p></div></button><button onClick="{{c2}}" role="checkbox" aria-checked="{{a2}}" style="width:100%;text-align:left;display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid #EBEBEB"><span style="width:22px;height:22px;border-radius:6px;background:{{k2}};border:1.5px solid {{kb2}};flex:none;display:grid;place-items:center;color:#fff;margin-top:1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span><div style="flex:1"><p style="font-size:14px;font-weight:600">Monthly check-in with Dafna</p><p style="font-size:12.5px;color:#4A4947;margin-top:2px">30 minutes, product feedback</p><p style="font-size:12px;color:#63615F;margin-top:8px">Matches their ask · product feedback</p></div></button><div style="display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid #EBEBEB;opacity:.5"><span style="width:22px;height:22px;border-radius:6px;border:1.5px solid #C8C8C8;flex:none;margin-top:1px"></span><div style="flex:1"><p style="font-size:14px;font-weight:600">Fresh Box shelf-life data</p><p style="font-size:12.5px;color:#4A4947;margin-top:2px">Internal data, can’t be shared</p></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></div></div>
+ <p style="position:absolute;left:28px;right:28px;bottom:24px;font-size:12.5px;color:#4A4947;display:flex;justify-content:space-between"><b style="font-weight:600;color:#272625">{{cnt}} of 4 picked</b><span style="display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>Fresh Box data stays private</span></p>
+</aside>
+<a id="kprev" href="S19b-Initiative.dc.html" aria-hidden="true" tabindex="-1" style="display:none">prev</a><a id="knext" href="S21-Connections.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={on:[true,true,true]}; }
+  renderVals(){ const on=this.state.on; const T=[["Food-safety sessions with Amir", "Arbel\u2019s food-safety lead, two sessions", "Available", "flask"], ["A lab day in Holon", "Test the tag on real food samples", "Needs an internal OK", "box"], ["Monthly check-in with Dafna", "30 minutes, product feedback", "Available", "cal"]]; const o={};
+    o.items=T.filter((t,i)=>on[i]).map(t=>({t:t[0],d:t[1],s:t[2],bg:t[2]==='Available'?'#EBEBEB':'#E3ECFE',fg:t[2]==='Available'?'#272625':'#1E3A8A'}));
+    o.cnt=on.filter(Boolean).length;
+    [0,1,2].forEach(i=>{ o['c'+i]=()=>{const n=on.slice(); n[i]=!n[i]; this.setState({on:n});}; o['a'+i]=String(on[i]); o['b'+i]=on[i]?'#5E65F4':'#E2E2E2'; o['g'+i]=on[i]?'#fff':'#fff'; o['k'+i]=on[i]?'#5E65F4':'#fff'; o['kb'+i]=on[i]?'#5E65F4':'#C8C8C8'; });
+    return o; }
+}
+</script>
+</body>
+</html>
