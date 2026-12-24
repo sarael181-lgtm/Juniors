@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>30 · Get ready to pitch</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+*{text-wrap:pretty}.aj,.aj:active,.aj:hover{background:#EDFE75;border:1.5px solid #16171D}.aj:hover{background:#E2F45C}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#F8F8FA">
+<header style="position:absolute;left:24px;right:24px;top:20px;height:48px;display:flex;align-items:center;justify-content:space-between;z-index:20">
+  <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:10px;height:52px;padding:0 22px;background:#fff;border:1px solid #E2E2E2;border-radius:999px;font-size:13.5px"><a href="S01-Home.dc.html" aria-label="juniorz home"><span style="font:700 17px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.022em">juniorz<span style="color:#5E65F4">.</span></span></a><span aria-hidden="true" style="width:1px;height:20px;background:#E2E2E2;margin:0 6px 0 6px"></span><span style="color:#4A4947">My projects</span><span style="color:#B5B5B5">/</span><span style="color:#4A4947">Still Good</span><span style="color:#B5B5B5">/</span><span style="color:#4A4947">Work</span><span style="color:#B5B5B5">/</span><span style="color:#272625;font-weight:600">Prototype v3</span></nav>
+  <div style="display:flex;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4A4947;margin-right:4px"><span style="display:inline-flex"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:0px"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:-6px"></span>2 here</span><button class="ib" aria-label="Notifications" style="position:relative"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"></path></svg></button><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"></div>
+</header><div style="position:absolute;left:40px;top:92px;right:40px;display:flex;justify-content:space-between;align-items:flex-end"><div><h1 style="font-size:28px;line-height:34px;font-weight:600;letter-spacing:-0.019em">Prototype v3</h1><p style="font-size:14px;line-height:20px;color:#63615F;margin-top:6px">Shared with Arbel on Jun 8 · Your pitch to Dafna is on Thu 10 Jun, 11:00</p></div></div>
+<div style="position:absolute;left:570px;top:196px;width:420px"><section class="card" style="padding:28px;border-radius:22px"><p style="font-size:12.5px;color:#63615F">What v3 showed</p><div style="display:grid;grid-template-columns:1fr 1fr;margin-top:16px"><div style="padding:18px 0 18px 0px;padding-right:24px;border-top:1px solid #EBEBEB"><p style="font-size:32px;line-height:36px;font-weight:600;letter-spacing:-0.022em">41/48</p><p style="font-size:13px;line-height:18px;color:#63615F;margin-top:6px">samples read freshness right</p></div><div style="padding:18px 0 18px 24px;border-left:1px solid #EBEBEB;border-top:1px solid #EBEBEB"><p style="font-size:32px;line-height:36px;font-weight:600;letter-spacing:-0.022em">3</p><p style="font-size:13px;line-height:18px;color:#63615F;margin-top:6px">foods: milk, hummus and rice</p></div><div style="padding:18px 0 18px 0px;padding-right:24px;border-top:1px solid #EBEBEB"><p style="font-size:32px;line-height:36px;font-weight:600;letter-spacing:-0.022em">6 wks</p><p style="font-size:13px;line-height:18px;color:#63615F;margin-top:6px">battery on one charge</p></div><div style="padding:18px 0 18px 24px;border-left:1px solid #EBEBEB;border-top:1px solid #EBEBEB"><p style="font-size:32px;line-height:36px;font-weight:600;letter-spacing:-0.022em">12</p><p style="font-size:13px;line-height:18px;color:#63615F;margin-top:6px">flats testing the pilot at home</p></div></div>
+ <div style="border-top:1px solid #EBEBEB;padding-top:20px"><p style="font-size:15px;line-height:22px;padding-left:14px;border-left:2px solid #8EAFF5">“Amir’s session changed how we read the rice data.”</p><p style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#63615F;margin-top:10px;padding-left:16px"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;">Tal, to Dafna</p></div></section></div>
+<div style="position:absolute;left:40px;top:196px;width:500px"><div class="card" style="border-radius:22px;overflow:hidden"><div style="height:300px;background:#D6D6D6;position:relative;display:grid;place-items:center">
+ <svg aria-hidden="true" width="100%" height="300" style="position:absolute;inset:0"><path d="M0 230 C 120 180, 220 260, 340 210 S 520 160, 600 190" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 7"></path></svg>
+ <button aria-label="Play video" style="width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(39,38,37,.18)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#272625" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8 5v14l11-7z"></path></svg></button>
+ <span class="chip" style="position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.92);color:#272625">1:42</span></div>
+ <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><div><p style="font-size:15px;font-weight:600">Prototype v3 in a real fridge</p><p style="font-size:12.5px;color:#63615F">Roni &amp; Tal · filmed Jun 6</p></div><a href="S31-Pitch-call.dc.html" class="btn bp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg>Start pitch</a></div></div></div>
+<div style="position:absolute;right:40px;top:196px;width:380px;display:flex;flex-direction:column;gap:16px"><section class="card" style="border-radius:22px;padding:24px;"><p style="font-size:12.5px;color:#63615F;margin-bottom:12px">What Arbel’s support led to</p><ul style="border-bottom:1px solid #EBEBEB"><li style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #EBEBEB"><span style="flex:1;font-size:13.5px;font-weight:600">Session with Amir</span><span style="font-size:12.5px;color:#63615F;font-weight:500">Apr 22</span></li><li style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #EBEBEB"><span style="flex:1;font-size:13.5px;font-weight:600">Two lab days in Holon</span><span style="font-size:12.5px;color:#63615F;font-weight:500">Apr 27–28</span></li><li style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #EBEBEB"><span style="flex:1;font-size:13.5px;font-weight:600">Pitch to Dafna</span><span style="font-size:12.5px;color:#272625;font-weight:600">Thu 10 Jun</span></li></ul></section><section class="card" style="padding:24px;border-radius:22px"><div style="display:flex;gap:12px;align-items:center"><jr-head size="34" state="idle" anim=""></jr-head><p style="font-size:15px;font-weight:600">You’re ready for Thursday</p></div>
+ <p style="font-size:14px;line-height:21px;color:#3A3937;margin-top:14px">The numbers are strong, and Dafna has followed the work since March. Open with the fridge video, then the 41 of 48&nbsp;result.</p>
+ <button onClick="{{tog}}" aria-expanded="{{ex}}" class="btn bs" style="height:38px;margin-top:18px;font-size:13px">{{lbl}}</button>
+ <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><ol class="in" style="margin-top:18px;border-bottom:1px solid #EBEBEB"><li style="display:flex;gap:12px;padding:10px 0;border-top:1px solid #EBEBEB;font-size:13.5px;line-height:19px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #D5D5D5;display:grid;place-items:center;font-size:11px;font-weight:600;color:#4A4947;flex:none">1</span>How much would one tag cost at 100,000 units?</li><li style="display:flex;gap:12px;padding:10px 0;border-top:1px solid #EBEBEB;font-size:13.5px;line-height:19px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #D5D5D5;display:grid;place-items:center;font-size:11px;font-weight:600;color:#4A4947;flex:none">2</span>What happens when the battery runs out?</li><li style="display:flex;gap:12px;padding:10px 0;border-top:1px solid #EBEBEB;font-size:13.5px;line-height:19px"><span style="width:22px;height:22px;border-radius:50%;border:1px solid #D5D5D5;display:grid;place-items:center;font-size:11px;font-weight:600;color:#4A4947;flex:none">3</span>Could it work on Fresh Box lids without changing them?</li></ol></sc-if></section></div><nav aria-label="Project" style="position:absolute;left:50%;transform:translateX(-50%);bottom:22px;display:flex;gap:2px;background:#fff;border:1px solid #E2E2E2;border-radius:999px;padding:4px;font-size:13.5px;font-weight:500;z-index:20;box-shadow:0 6px 20px -12px rgba(39,38,37,.25)"><a href="#" style="color:#4A4947;border-radius:999px;padding:0 18px;height:36px;display:flex;align-items:center">Overview</a><a href="S12-Table.dc.html" style="color:#4A4947;border-radius:999px;padding:0 18px;height:36px;display:flex;align-items:center">Team</a><a href="S30-Pitch-prep.dc.html" aria-current="page" style="background:#16171D;color:#FFFFFF;border-radius:999px;padding:0 18px;height:36px;display:flex;align-items:center">Work</a><a href="S27-Proposal.dc.html" style="color:#4A4947;border-radius:999px;padding:0 18px;height:36px;display:flex;align-items:center">Library</a></nav>
+<button aria-label="Ask Jr." title="Ask Jr." style="position:absolute;right:24px;bottom:16px;width:68px;height:68px;border-radius:50%;background:#EDFE75;border:1px solid #EDFE75;display:grid;place-items:center;box-shadow:0 10px 30px -16px rgba(39,38,37,.3);z-index:20"><span style="display:grid;place-items:center;transform:translate(-2px,-1px)"><jr-head plain="1" size="52" state="idle" anim=""></jr-head></span></button>
+<div class="story" style="background:#8EAFF5;color:#272625" aria-hidden="true">
+  <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px" class="in">
+    <img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 6px rgba(255,255,255,.25);font-size:28px"><p style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Three months later</p>
+    <h2 style="font-size:44px;line-height:50px;font-weight:700;letter-spacing:-0.026em;max-width:760px">Prototype v3 works in real fridges.</h2>
+    <p style="font-size:16px;line-height:24px;opacity:.85;max-width:520px">Thursday is the pitch to Arbel. Maya is getting ready.</p>
+  </div>
+  <svg width="1440" height="900" viewBox="0 0 1440 900" style="position:absolute;inset:0;pointer-events:none" aria-hidden="true"><path d="M-20 700 C 300 560, 520 820, 820 660 S 1300 520, 1480 600" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.5" stroke-dasharray="6 7"></path><circle cx="820" cy="660" r="5" fill="#5E65F4"></circle></svg>
+</div>
+<a id="kprev" href="S29-Connection.dc.html" aria-hidden="true" tabindex="-1" style="display:none">prev</a><a id="knext" href="S31-Pitch-call.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={o:false}; }
+  renderVals(){ const o=this.state.o; return {open:o, ex:String(o), lbl:o?'Hide the questions':'See 3 questions Dafna may ask', tog:()=>this.setState({o:!o})}; }
+}
+</script>
+</body>
+</html>

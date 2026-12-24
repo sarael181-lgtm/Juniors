@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>33 · Review & sign together</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+.sig{stroke-dasharray:400;stroke-dashoffset:400;animation:sigd 1.1s ease forwards}@keyframes sigd{to{stroke-dashoffset:0}}*{text-wrap:pretty}.aj,.aj:active,.aj:hover{background:#EDFE75;border:1.5px solid #16171D}.aj:hover{background:#E2F45C}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#F8F8FA">
+<header style="position:absolute;left:24px;right:24px;top:20px;height:48px;display:flex;align-items:center;justify-content:space-between;z-index:20">
+  <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:10px;height:52px;padding:0 22px;background:#fff;border:1px solid #E2E2E2;border-radius:999px;font-size:13.5px"><a href="S01-Home.dc.html" aria-label="juniorz home"><span style="font:700 17px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.022em">juniorz<span style="color:#5E65F4">.</span></span></a><span aria-hidden="true" style="width:1px;height:20px;background:#E2E2E2;margin:0 6px 0 6px"></span><span style="color:#4A4947">Library</span><span style="color:#B5B5B5">/</span><span style="color:#4A4947">Agreements</span><span style="color:#B5B5B5">/</span><span style="color:#272625;font-weight:600">Commercial offer</span></nav>
+  <div style="display:flex;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4A4947;margin-right:4px"><span style="display:inline-flex"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:0px"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:-6px"></span>2 here</span><button class="ib" aria-label="Notifications" style="position:relative"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"></path></svg></button><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"></div>
+</header><div class="card" style="position:absolute;left:40px;top:84px;width:900px;bottom:96px;border-radius:22px;overflow:hidden"><div class="scroll" style="position:absolute;inset:0;padding:36px 40px">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><p class="over">Contract · Version 3 · Jun 30</p><h1 style="font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.019em;margin-top:8px">Still Good × Arbel Kitchen</h1><p style="font-size:14px;color:#4A4947;margin-top:6px">Final version, ready to sign.</p></div><a href="#" class="btn bs" style="height:38px;font-size:13px;flex:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M14 3v4h4M18 7v14H6V3h8M10 13h4M10 17h4"></path></svg>Full contract (PDF)</a></div>
+ <div style="margin-top:28px;padding-top:24px;border-top:1px solid #EBEBEB">
+ <div style="display:flex;justify-content:space-between;align-items:baseline"><p class="over">How the ₪90,000 is split</p><p style="font-size:12.5px;color:#4A4947">From your team pact · 40/30/30</p></div>
+ <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:14px"><span style="flex:40;background:#8EAFF5"></span><span style="flex:30;background:#FFCFA8"></span><span style="flex:30;background:#FEB6EE"></span></div>
+ <div style="display:grid;grid-template-columns:40fr 30fr 30fr;gap:0;margin-top:14px"><div style="display:flex;gap:10px;align-items:center"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:16px;font-weight:700;letter-spacing:-0.015em">₪34,200</p><p style="font-size:12px;color:#63615F">Maya · 40%</p></div></div><div style="display:flex;gap:10px;align-items:center"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:16px;font-weight:700;letter-spacing:-0.015em">₪25,650</p><p style="font-size:12px;color:#63615F">Roni · 30%</p></div></div><div style="display:flex;gap:10px;align-items:center"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:16px;font-weight:700;letter-spacing:-0.015em">₪25,650</p><p style="font-size:12px;color:#63615F">Tal · 30%</p></div></div></div>
+ <p style="font-size:12.5px;color:#4A4947;margin-top:14px;padding-top:12px;border-top:1px solid #E2E2E2">After juniorz’s 5% fee (₪4,500), ₪85,500 goes to the team. The 3% royalty is split the same way.</p></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;padding-top:24px;border-top:1px solid #EBEBEB"><div style="padding:0 20px;padding-left:0"><p style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="8" cy="15" r="4.5"></circle><path d="M11.2 11.8L20 3M16 7l3 3M13.5 9.5l2 2"></path></svg>2-year exclusive license</p><p style="font-size:12.5px;color:#4A4947;margin-top:6px">Kitchen storage only. Anything else stays open.</p></div><div style="padding:0 20px;border-left:1px solid #EBEBEB"><p style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"></path><path d="M8.8 12l2.3 2.3 4.2-4.4"></path></svg>The IP stays yours</p><p style="font-size:12.5px;color:#4A4947;margin-top:6px">Arbel licenses it. The three of you own it.</p></div><div style="padding:0 20px;border-left:1px solid #EBEBEB"><p style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.6"></circle><path d="M6.5 9.5v5M17.5 9.5v5"></path></svg>Paid handover</p><p style="font-size:12.5px;color:#4A4947;margin-top:6px">From September, at an hourly rate.</p></div></div>
+ <p class="over" style="margin-top:28px;padding-top:24px;border-top:1px solid #EBEBEB">Before you sign</p>
+ <div style="display:flex;flex-direction:column;gap:20px;margin-top:18px"><div style="display:flex;gap:12px;align-items:flex-start"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:12px;line-height:16px;color:#63615F">Roni · Jun 30</p><p style="font-size:13.5px;line-height:20px;margin-top:2px">Checked the royalty clause with my uncle. Looks standard.</p></div></div><div style="display:flex;gap:12px;align-items:flex-start"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:12px;line-height:16px;color:#63615F">Tal · Jun 30</p><p style="font-size:13.5px;line-height:20px;margin-top:2px">Happy the food-safety data stays ours.</p></div></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="width:32px;flex:none"><jr-head size="32" state="idle" anim=""></jr-head></span><div><p style="font-size:12px;line-height:16px;color:#63615F">Jr. · Jun 30</p><p style="font-size:13.5px;line-height:20px;margin-top:2px">I compared it with version 2. Only the handover rate changed, and it went up. Everything else is the same.</p></div></div></div>
+ </div></div><aside class="card panelin" style="position:absolute;right:40px;top:84px;width:420px;bottom:96px;border-radius:22px;padding:32px 28px;display:flex;flex-direction:column">
+ <p style="font-size:12.5px;color:#63615F">Signatures</p><h2 style="font-size:24px;line-height:30px;font-weight:600;letter-spacing:-0.015em;margin-top:6px">2 of 4 signed</h2>
+ <ul style="margin-top:20px;margin-bottom:24px"><li style="display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EBEBEB"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span style="flex:1"><span style="display:block;font-size:13.5px;font-weight:600">Roni Ben-Ami</span><span style="font-size:12px;color:#63615F">Jul 1</span></span><span style="color:#5E65F4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></li><li style="display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EBEBEB"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span style="flex:1"><span style="display:block;font-size:13.5px;font-weight:600">Tal Mizrahi</span><span style="font-size:12px;color:#63615F">Jul 1</span></span><span style="color:#5E65F4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></li>
+  <li style="display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EBEBEB"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span style="flex:1"><span style="display:block;font-size:13.5px;font-weight:600">Maya Levi · You</span><span style="font-size:12px;color:{{mc}}">{{md}}</span></span></li>
+  <li style="display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #EBEBEB;border-bottom:1px solid #EBEBEB"><img src="./assets/eba6a71be4f7a60131faf58453986299.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span style="flex:1"><span style="display:block;font-size:13.5px;font-weight:600">Dafna Ronen · Arbel Kitchen</span><span style="font-size:12px;color:#63615F">{{dd}}</span></span></li></ul>
+ <button onClick="{{draw}}" aria-label="Sign here" style="width:100%;height:120px;margin-top:auto;flex:none;border-radius:16px;border:1.5px dashed {{bd}};background:#F2F2F2;display:grid;place-items:center">
+  <sc-if value="{{blank}}" hint-placeholder-val="{{ true }}"><span style="font-size:13.5px;color:#63615F;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 17c3-6 5-6 6-2s3 4 6-3 4 1 6 0"></path></svg>Sign here, Maya</span></sc-if>
+  <sc-if value="{{drawn}}" hint-placeholder-val="{{ false }}"><svg width="200" height="70" viewBox="0 0 200 70" aria-hidden="true"><path class="sig" d="M10 48 C 24 10, 40 10, 34 44 S 58 52, 66 30 S 84 18, 86 42 S 104 56, 118 30 C 126 16, 132 40, 146 36 S 172 24, 190 30" fill="none" stroke="#5E65F4" stroke-width="2.4" stroke-linecap="round"></path></svg></sc-if>
+ </button>
+ <sc-if value="{{notdone}}" hint-placeholder-val="{{ true }}"><button onClick="{{sign}}" class="btn {{bcls}}" style="width:100%;height:46px;margin-top:12px">Sign contract</button></sc-if>
+ <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="in" style="margin-top:16px;padding-top:16px;border-top:1px solid #EBEBEB;display:flex;gap:10px;align-items:center"><div style="flex:1"><p style="font-size:13.5px;font-weight:600">The team has signed</p><p style="font-size:12px;color:#4A4947">Sent to Dafna for Arbel’s signature</p></div><a href="M34-Recap.dc.html" class="btn bp" style="height:36px">Continue</a></div></sc-if>
+</aside>
+<button aria-label="Ask Jr." title="Ask Jr." style="position:absolute;right:24px;bottom:16px;width:68px;height:68px;border-radius:50%;background:#EDFE75;border:1px solid #EDFE75;display:grid;place-items:center;box-shadow:0 10px 30px -16px rgba(39,38,37,.3);z-index:20"><span style="display:grid;place-items:center;transform:translate(-2px,-1px)"><jr-head plain="1" size="52" state="idle" anim=""></jr-head></span></button>
+<a id="kprev" href="S32-Deal-offer.dc.html" aria-hidden="true" tabindex="-1" style="display:none">prev</a><a id="knext" href="M34-Recap.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={d:false,s:false}; }
+  renderVals(){ const {d,s}=this.state; return { blank:!d, drawn:d, done:s, notdone:!s, bd:d?'#5E65F4':'#C8C8C8', bcls:d?'bp':'boff',
+    md:s?'Jul 1':'Waiting for you', mc:s?'#63615F':'#272625', dd:s?'Signing now':'After the team', draw:()=>this.setState({d:true}), sign:()=>{ if(d) this.setState({s:true}); } }; }
+}
+</script>
+</body>
+</html>

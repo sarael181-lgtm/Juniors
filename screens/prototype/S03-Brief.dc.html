@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>03 · Conversational brief</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+*{text-wrap:pretty}.aj,.aj:active,.aj:hover{background:#EDFE75;border:1.5px solid #16171D}.aj:hover{background:#E2F45C}.sh{display:flex;align-items:center;gap:8px;font-weight:600;color:#305DBD}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#F8F8FA">
+<header style="position:absolute;left:24px;right:24px;top:20px;height:48px;display:flex;align-items:center;justify-content:space-between;z-index:20">
+  <div style="display:flex;align-items:center;gap:12px;width:330px"><a href="S01-Home.dc.html" class="ib" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 6l12 12M18 6 6 18"></path></svg></a><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">New project</span><span style="font-size:12px;color:#63615F">From Home</span></div></div>
+  <ol aria-label="Steps" style="display:flex;align-items:center;gap:6px;padding:4px;background:#fff;border:1px solid #E2E2E2;border-radius:999px;font-size:13.5px;font-weight:500"><li title="Share your idea" aria-label="Share your idea, done" style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#272625"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2v.5h5V16c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"></path></svg></li><li aria-current="step" style="display:flex;align-items:center;gap:9px;padding:0 20px 0 16px;height:40px;background:#16171D;color:#fff;border-radius:999px;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12zM8.5 12h.01M12 12h.01M15.5 12h.01"></path></svg>Shape it with Jr.</li><li title="Check your brief" aria-label="Step 3, Check your brief" style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#B5B5B5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 3.5h6v3H9zM7 5H5.5v15.5h13V5H17M8.5 13.5l2.5 2.5 4.5-4.5"></path></svg></li><li title="Go live" aria-label="Step 4, Go live" style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#B5B5B5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 19c-.8-2.6 0-4.4 1.6-5.4M14.5 4.5c3-1 5-1 5-1s0 2-1 5L13 14l-3.5-3.5zM9.5 10.5 6 10l2.5-3h4M13 14l.5 3.5-3 2.5v-4"></path></svg></li></ol>
+  <div style="width:330px;display:flex;justify-content:flex-end;gap:8px"><a href="S01-Home.dc.html" class="btn bs" style="height:40px;padding:0 18px;font-weight:500">Save &amp; exit</a></div>
+</header><article class="card" style="position:absolute;left:116px;top:92px;width:604px;bottom:24px;border-radius:22px;box-shadow:{{docShadow}};transition:box-shadow .5s">
+ <div class="scroll" id="doclog" style="position:absolute;inset:0 0 76px 0;padding:32px 40px 28px">
+  <p class="over">Your brief</p><h1 style="font-size:28px;line-height:34px;font-weight:600;letter-spacing:-0.019em;margin-top:6px">Still Good</h1>
+  <sc-if value="{{notReady}}" hint-placeholder-val="{{ true }}"><p style="font-size:13.5px;line-height:20px;color:#4A4947;margin-top:6px">Jr. writes this while you talk. You can edit all of it in the next step.</p></sc-if>
+  <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}"><p class="pop" style="font-size:13.5px;line-height:20px;color:#4A4947;margin-top:6px">Ready for you to check.</p></sc-if>
+  <section style="margin-top:28px;padding-top:20px;border-top:1px solid #EBEBEB"><h3 class="over sh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16.2v.1"></path></svg>The problem</h3><p style="font-size:13.5px;line-height:20px;color:#3A3937;margin-top:8px">Once a lid is open, no one can tell if the food is still good, so it gets binned. In Maya’s survey, 7 of 12 flatmates threw food out “just in case” last week.</p></section>
+<section style="margin-top:20px;padding-top:20px;border-top:1px solid #EBEBEB"><h3 class="over sh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2v.5h5V16c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"></path></svg>The idea</h3><p style="font-size:13.5px;line-height:20px;color:#3A3937;margin-top:8px">A small tag that clips onto any lid and shows, at a glance, how fresh the food inside still is. No app needed to read it: a colour that slowly shifts, like a mood ring for leftovers.</p></section>
+<section style="margin-top:20px;padding-top:20px;border-top:1px solid #EBEBEB"><h3 class="over sh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>From your voice note</h3><p style="font-size:14px;line-height:21px;color:#4A4947;font-style:italic;margin-top:8px">“You open the fridge and you have no idea if the hummus from Sunday is still okay. What if the lid just told you?”</p>
+<div style="display:flex;gap:8px;margin-top:14px"><span class="chip" style="height:34px;background:#fff;border:1px solid #E2E2E2;font-size:12.5px;padding:0 12px 0 8px"><span style="width:22px;height:22px;border-radius:6px;background:#EBEBEB;color:#305DBD;display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M14 3H6v18h12V7zM14 3v4h4"></path></svg></span>Fridge survey.pdf</span><span class="chip" style="height:34px;background:#fff;border:1px solid #E2E2E2;font-size:12.5px;padding:0 12px 0 8px"><span style="width:22px;height:22px;border-radius:6px;background:#EBEBEB;color:#305DBD;display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span>Pinterest board</span><span style="width:34px;height:34px;border-radius:8px;background:#E4E4E4"></span><span style="width:34px;height:34px;border-radius:8px;background:#E4E4E4"></span></div></section>
+  <sc-for list="{{secs}}" as="s" hint-placeholder-count="3">
+ <sc-if value="{{s.filled}}" hint-placeholder-val="{{ true }}"><section style="margin-top:20px;padding-top:20px;border-top:1px solid #EBEBEB"><h3 class="over sh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{s.i}}"></path></svg>{{s.t}}</h3><p class="in" style="font-size:13.5px;line-height:20px;color:#3A3937;margin-top:8px"><span style="background:{{s.hl}};transition:background .8s;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 0">{{s.body}}</span></p></section></sc-if>
+ <sc-if value="{{s.pending}}" hint-placeholder-val="{{ false }}"><section style="margin-top:20px;padding-top:20px;border-top:1px solid #EBEBEB"><h3 class="over sh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{s.i}}"></path></svg>{{s.t}}</h3><p style="font-size:13.5px;line-height:20px;color:#63615F;margin-top:8px">Jr. will ask you about this.</p></section></sc-if>
+</sc-for>
+ </div>
+ <footer style="position:absolute;left:0;right:0;bottom:0;height:76px;padding:0 24px 0 32px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #EBEBEB">
+  <span></span>
+  <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}"><a href="S04-Review.dc.html" class="btn bp pop">Review brief<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+  <sc-if value="{{notReady}}" hint-placeholder-val="{{ true }}"><span class="btn boff">Review brief<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></sc-if>
+ </footer>
+</article><section aria-label="Chat with Jr." style="position:absolute;left:792px;width:532px;top:92px;bottom:24px">
+ <div class="scroll" id="chatlog" style="position:absolute;inset:0 0 86px 0;display:flex;flex-direction:column;gap:30px;padding:0 4px 20px 0">
+  <sc-for list="{{msgs}}" as="m" hint-placeholder-count="5">
+   <sc-if value="{{m.jr}}" hint-placeholder-val="{{ true }}"><div class="{{m.cls}}" style="display:flex;gap:10px;align-items:flex-end"><span style="width:52px;flex:none"><jr-head plain="1" size="52" state="{{m.st}}" anim=""></jr-head></span><div style="position:relative"><p style="max-width:380px;padding:12px 16px;border-radius:18px 18px 18px 6px;background:#fff;box-shadow:inset 0 0 0 1px #E2E2E2;font-size:14px;line-height:21px;color:#272625">{{m.t}}</p><sc-if value="{{m.note}}" hint-placeholder-val="{{ false }}"><p style="position:absolute;top:100%;left:4px;white-space:nowrap;font-size:12px;color:#63615F;margin-top:6px;display:flex;align-items:center;gap:5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{m.note}}</p></sc-if></div></div></sc-if>
+   <sc-if value="{{m.me}}" hint-placeholder-val="{{ false }}"><div class="{{m.cls}}" style="align-self:flex-end;max-width:360px;background:#E8E8E8;color:#272625;font-size:14px;line-height:21px;padding:12px 16px;border-radius:18px 18px 6px 18px">{{m.t}}</div></sc-if>
+  </sc-for>
+  <sc-if value="{{chips}}" hint-placeholder-val="{{ false }}"><div class="in2" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button onClick="{{pick1}}" class="btn bs" style="height:36px;font-weight:500;font-size:13px">Food-safety know-how and a test lab</button><button onClick="{{pick2}}" class="btn bs" style="height:36px;font-weight:500;font-size:13px">Someone to try it with real customers</button></div></sc-if>
+ </div>
+ <div style="position:absolute;left:0;right:0;bottom:0;height:60px;border-radius:999px;background:#fff;border:1px solid #DBDBDB;display:flex;align-items:center;padding:0 8px 0 20px;gap:8px;z-index:3;box-shadow:0 8px 24px -18px rgba(39,38,37,.3)">
+  <span style="flex:1;font-size:14px;color:{{draftC}}">{{draft}}</span>
+  <button class="ib" aria-label="Talk" style="border:0;width:38px;height:38px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+  <button onClick="{{send}}" aria-label="Send" class="ib" style="position:relative;width:44px;height:44px;background:{{sendBg}};border-color:transparent;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 19V5M6 11l6-6 6 6"></path></svg><sc-if value="{{sendPulse}}" hint-placeholder-val="{{ true }}"><span class="ring"></span></sc-if></button>
+ </div>
+</section>
+<a id="kprev" href="S02a-Idea.dc.html" aria-hidden="true" tabindex="-1" style="display:none">prev</a><a id="knext" href="S04-Review.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={ph:0}; this.t=[]; }
+  componentWillUnmount(){ this.t.forEach(clearTimeout); }
+  go(ph, ms){ this.t.push(setTimeout(()=>this.setState({ph}), ms)); }
+  componentDidUpdate(){ ['chatlog','doclog'].forEach(id=>{const el=document.getElementById(id); if(el) el.scrollTo({top:el.scrollHeight,behavior:'smooth'});}); }
+  renderVals(){
+    const ph=this.state.ph;
+    const J=(t,st,av,note,cls)=>({jr:true,me:false,t,st:st||'idle',av:av?1:0,note:note||'',cls:cls||''});
+    const M=(t,cls)=>({jr:false,me:true,t,cls:cls||''});
+    const msgs=[J('I pulled the problem and the idea out of your voice note. Who opens that fridge, exactly?','idle',1),
+      M('Shared flats mostly, and families who cook on Sunday for the week.'),
+      J('Got it. Which part would you want someone with a different skill set to figure out?', ph===0?'responding':'idle',1,'Added to “Who it’s for”')];
+    if(ph>=1) msgs.push(M('Someone for sensors and the app, and someone who knows food safety.','in'));
+    if(ph>=2) msgs.push(J('A software seat and a food science seat. What would you ask a company for?','responding',1,'Added to “Skills we need”','in'));
+    if(ph>=3) msgs.push(M(this.state.pick||'Food-safety know-how and a test lab','in'));
+    if(ph>=4) msgs.push(J('That’s a brief someone could say yes to. Have a look.','success',1,'Added to “What we’d ask industry for”','in'));
+    const sec=(t,i,body,filled,fresh)=>({t,i,body,filled,pending:!filled,fresh,hl:fresh?'#EDFE75':'transparent'});
+    const secs=[sec('Who it’s for','M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6.5 6.5 0 0 1 3.5 6','Shared flats and young families who cook in batches and open the same box all week.',true,ph<2),
+      sec('Skills we need','M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z','Software for the sensor and a tiny companion app. Food science to define what “still good” really means.',ph>=2,ph>=2&&ph<4),
+      sec('What we’d ask industry for','M4 8h16v11H4zM9 8V5h6v3M4 13h16',(this.state.pick&&this.state.pick.indexOf('customers')>0)?'A partner who can put the tag in front of real customers, plus food-safety know-how.':'Food-safety know-how, shelf-life data and a lab where we can test the tag on real food.',ph>=4,ph>=4)];
+    const ready=ph>=4;
+    return { msgs, secs, ready, notReady:!ready, chips: ph===2,
+      leanO: (ph===1||ph===3||ph===0)?1:0, leanY:(ph===1||ph===3||ph===0)?0:24,
+      draft: ph===0?'Someone for sensors and the app, and someone who knows food safety…':'Reply to Jr.', draftC: ph===0?'#272625':'#63615F',
+      sendBg: ph===0?'#5E65F4':'#CACACA', sendPulse: ph===0,
+      docShadow: ready?'0 0 0 4px rgba(94,101,244,.12), 0 24px 48px -30px rgba(39,38,37,.3)':'0 24px 48px -34px rgba(39,38,37,.25)',
+      send: ()=>{ if(this.state.ph!==0) return; this.setState({ph:1}); this.go(2,1500); },
+      pick1: ()=>{ this.setState({ph:3,pick:'Food-safety know-how and a test lab'}); this.go(4,1300); },
+      pick2: ()=>{ this.setState({ph:3,pick:'Someone to try it with real customers'}); this.go(4,1300); } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>31 · Pitch meeting</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+.opt{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:14px;border:1px solid #E3E3E3;background:#fff;font:500 14.5px/20px 'Plus Jakarta Sans',sans-serif;color:#272625;cursor:pointer;transition:border-color .15s,background .15s}.opt:hover{border-color:#272625}.opt:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.jrcard2{padding:20px;border-radius:20px;background:#fff;border:1px solid #E3E3E3}
+.jrinv{cursor:pointer;transition:border-color .15s,transform .15s}.jrinv:hover{border-color:#272625}
+.pts{margin:16px 0 14px;padding:0;list-style:none;counter-reset:p}.pts li{counter-increment:p;position:relative;padding:12px 0 12px 34px;border-top:1px solid #EBEBEB;font-size:14px;line-height:20px;color:#3A3937}.pts li b{display:block;color:#272625;font-weight:600;margin-bottom:2px}.pts li:before{content:counter(p);position:absolute;left:0;top:12px;width:22px;height:22px;border-radius:50%;background:#EDFE75;font-size:12px;font-weight:700;display:grid;place-items:center}
+.breath{position:relative;width:160px;height:160px;margin:0 auto;display:grid;place-items:center}.breath span{position:absolute;inset:0;border-radius:50%;border:2px dashed #5E65F4;background:#EBEBEB;animation:br 8s ease-in-out infinite}.breath jr-head{position:relative}
+@keyframes br{0%,100%{transform:scale(.62)}45%,55%{transform:scale(1)}}
+.proto{position:absolute;left:24px;bottom:20px;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border:1.5px dashed #63615F;border-radius:12px;background:repeating-linear-gradient(135deg,#fff 0 8px,#F2F2F2 8px 16px);color:#4A4947}
+.proto button{height:30px;padding:0 12px;border-radius:8px;border:1px solid #C6C6C6;background:#fff;font:500 13px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.bp{background:#5E65F4;color:#FFFFFF}.bp:hover{background:#4F56E6}
+@media (prefers-reduced-motion: reduce){.breath span{animation:none;transform:scale(.85)}}*{text-wrap:pretty}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#E9E9E9">
+<div style="position:absolute;left:28px;top:24px;color:#272625"><h1 style="font-size:24px;line-height:30px;font-weight:600;letter-spacing:-0.015em">Pitch to Arbel</h1><p style="font-size:13px;color:#4A4947;margin-top:4px;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#FF6E00;box-shadow:0 0 0 3px rgba(255,110,0,.2)"></span>Live now · Thu 10 Jun, 11:00 · Maya is sharing Prototype v3</p></div>
+<div style="position:absolute;left:24px;top:96px;width:1000px;display:flex;gap:12px"><div style="position:relative;flex:1;height:178px;border-radius:16px;background:#D6D6D6;display:grid;place-items:center"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span class="chip" style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#272625;height:24px"><b style="font-weight:600">Maya</b>&nbsp;· You</span></div><div style="position:relative;flex:1;height:178px;border-radius:16px;background:#D6D6D6;display:grid;place-items:center"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span class="chip" style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#272625;height:24px"><b style="font-weight:600">Roni</b>&nbsp;· Developer</span></div><div style="position:relative;flex:1;height:178px;border-radius:16px;background:#D6D6D6;display:grid;place-items:center"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span class="chip" style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#272625;height:24px"><b style="font-weight:600">Tal</b>&nbsp;· Food technologist</span></div><div style="position:relative;flex:1;height:178px;border-radius:16px;background:#8EAFF5;display:grid;place-items:center"><img src="./assets/eba6a71be4f7a60131faf58453986299.jpg" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span class="chip" style="position:absolute;top:12px;right:12px;background:#fff;color:#272625;height:24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#272625" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Speaking</span><span class="chip" style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#272625;height:24px"><b style="font-weight:600">Dafna</b>&nbsp;· Arbel Kitchen</span></div></div>
+<div style="position:absolute;left:24px;top:286px;width:1000px;height:520px;border-radius:16px;background:#D6D6D6;overflow:hidden"><div style="position:absolute;inset:22px 110px;background:#fff;border-radius:14px;padding:30px 36px;color:#272625;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+ <div><p class="over">Still Good · Prototype v3</p><h2 style="font-size:30px;line-height:35px;font-weight:700;letter-spacing:-0.022em;margin-top:8px">41 of 48 samples read freshness right.</h2><p style="font-size:14px;line-height:21px;color:#4A4947;margin-top:12px">Milk, hummus and rice, in 12 real flats. Six weeks on one charge.</p>
+ <div style="display:flex;gap:6px;margin-top:18px"><span class="chip" style="background:#EBEBEB;color:#272625">The problem</span><span class="chip" style="background:#E3ECFE;color:#1E3A8A">Prototype v3</span><span class="chip" style="background:#EBEBEB;color:#272625">What could come next</span></div></div>
+ <div style="border-radius:14px;background:#E4E4E4;display:grid;place-items:center;color:#63615F"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg></div></div></div>
+<aside style="position:absolute;right:24px;top:96px;width:368px;border-radius:22px;background:#fff;padding:28px"><div style="display:flex;gap:12px;align-items:center"><span style="width:46px;height:46px;display:grid;place-items:center;flex:none"><jr-head plain="1" size="46" state="idle" anim=""></jr-head></span><div><p style="font-size:16px;line-height:21px;font-weight:600;display:flex;align-items:center;gap:7px">Jr. is taking notes <span class="jrlive"></span></p><p style="font-size:12.5px;color:#63615F;margin-top:2px">Your pitch to Arbel Kitchen</p></div></div>
+<p style="font-size:12.5px;font-weight:600;color:#63615F;margin-top:28px;padding-top:24px;border-top:1px solid #EBEBEB">Agenda</p>
+<ul style="display:flex;flex-direction:column;gap:14px;margin-top:14px"><li style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#63615F;text-decoration:line-through"><span style="width:22px;height:22px;border-radius:50%;background:#5E65F4;color:#fff;display:grid;place-items:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>The problem</li><li style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#63615F;text-decoration:line-through"><span style="width:22px;height:22px;border-radius:50%;background:#5E65F4;color:#fff;display:grid;place-items:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>Prototype v3</li><li style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#272625"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #272625;color:#272625;display:grid;place-items:center;flex:none;font-size:11px;font-weight:600">3</span>What could come next<span style="margin-left:auto;font-size:11.5px;font-weight:600;color:#272625">Now</span></li></ul>
+<p style="font-size:12.5px;font-weight:600;color:#63615F;margin-top:32px">Live notes</p>
+<ul style="margin-top:14px;display:flex;flex-direction:column;gap:18px">
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="3"><li class="in" style="display:flex;gap:10px"><span style="width:24px;height:24px;border-radius:50%;background:{{n.bg}};color:{{n.fg}};display:grid;place-items:center;font-size:10.5px;font-weight:700;flex:none">{{n.l}}</span><span><span style="font-size:13.5px;line-height:19px;display:block">{{n.t}}</span><span style="font-size:11.5px;color:#63615F;margin-top:2px;display:block">{{n.time}}</span></span></li></sc-for>
+</ul>
+<p style="font-size:12px;color:#63615F;margin-top:20px;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg>Writing as you talk…</p></aside>
+<div style="position:absolute;left:28px;bottom:30px;color:#4A4947;font-size:13px;font-variant-numeric:tabular-nums">31:02</div>
+<div style="position:absolute;left:524px;bottom:20px;transform:translateX(-50%);display:flex;gap:10px">
+  <button class="ib" aria-label="Mute" style="background:#FFFFFF;border-color:#D5D5D5;color:#272625;width:44px;height:44px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+  <button class="ib" aria-label="Camera" style="background:#FFFFFF;border-color:#D5D5D5;color:#272625;width:44px;height:44px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg></button>
+  <button class="ib" aria-label="Share screen" style="background:#FFFFFF;border-color:#D5D5D5;color:#272625;width:44px;height:44px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"></path></svg></button>
+  <a href="S32-Deal-offer.dc.html" class="btn" style="height:44px;background:#fff;color:#272625">End call</a>
+</div><sc-if value="{{lobby}}" hint-placeholder-val="{{ true }}"><div class="lobby" style="position:absolute;inset:0;background:#F2F2F2;color:#272625;z-index:30">
+ <header style="position:absolute;left:24px;right:24px;top:20px;height:44px;display:flex;align-items:center;justify-content:space-between">
+  <a href="S30-Pitch-prep.dc.html" class="btn bs" style="height:38px;padding:0 14px 0 10px;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Prototype v3</a>
+  <span style="font-size:13px;color:#4A4947;display:flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg>Camera and mic are working</span>
+ </header>
+ <section class="card" style="position:absolute;left:96px;top:110px;width:780px;padding:36px 40px 32px;border-radius:24px">
+  <p style="font-size:12.5px;font-weight:600;color:#63615F">Pitch meeting · Still Good</p>
+  <h1 style="font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.019em;margin-top:8px">Pitch to Arbel Kitchen</h1>
+  <p style="font-size:14px;color:#63615F;margin-top:6px">Thu 10 Jun · 11:00 to 11:45 · Video call</p>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:28px;padding:22px 24px;border-radius:18px;border:1px solid #E4E4E4">
+   <div><p style="font-size:13px;font-weight:600;color:#63615F">{{cdLabel}}</p><p style="font-size:44px;line-height:48px;font-weight:600;letter-spacing:-0.022em;font-variant-numeric:tabular-nums;margin-top:4px">{{clockTxt}}</p>
+    <sc-if value="{{wait}}" hint-placeholder-val="{{ true }}"><p style="font-size:13px;color:#63615F;margin-top:8px">The room opens at 10:55, five minutes before.</p></sc-if>
+    <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}"><p style="font-size:13px;color:#63615F;margin-top:8px">The room is open. Dafna is already in.</p></sc-if></div>
+   <div style="flex:none">
+    <sc-if value="{{wait}}" hint-placeholder-val="{{ true }}"><span aria-disabled="true" class="btn" style="height:48px;padding:0 26px;background:#EBEBEB;color:#63615F;cursor:not-allowed"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg>Join pitch</span></sc-if>
+    <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}"><button onClick="{{join}}" class="btn bp pop" style="height:48px;padding:0 26px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg>Join pitch</button></sc-if>
+   </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px">
+   <div><h2 style="font-size:12.5px;font-weight:600;color:#63615F;margin-bottom:10px">Who’s coming</h2><ul><li style="display:flex;align-items:center;gap:12px;height:60px;border-top:1px solid #EBEBEB"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div style="flex:1"><p style="font-size:14px;font-weight:600">Maya</p><p style="font-size:12.5px;color:#63615F">You</p></div><span style="font-size:12.5px;color:#63615F">Ready</span></li><li style="display:flex;align-items:center;gap:12px;height:60px;border-top:1px solid #EBEBEB"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div style="flex:1"><p style="font-size:14px;font-weight:600">Roni</p><p style="font-size:12.5px;color:#63615F">Developer</p></div><span style="font-size:12.5px;color:#63615F">In the lobby</span></li><li style="display:flex;align-items:center;gap:12px;height:60px;border-top:1px solid #EBEBEB"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div style="flex:1"><p style="font-size:14px;font-weight:600">Tal</p><p style="font-size:12.5px;color:#63615F">Food technologist</p></div><span style="font-size:12.5px;color:#63615F">On the way</span></li><li style="display:flex;align-items:center;gap:12px;height:60px;border-top:1px solid #EBEBEB"><img src="./assets/eba6a71be4f7a60131faf58453986299.jpg" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div style="flex:1"><p style="font-size:14px;font-weight:600">Dafna Ronen</p><p style="font-size:12.5px;color:#63615F">Arbel Kitchen</p></div><span style="font-size:12.5px;color:#63615F">{{dafnaSt}}</span></li></ul></div>
+   <div><h2 style="font-size:12.5px;font-weight:600;color:#63615F;margin-bottom:10px">Agenda</h2><ul><li style="display:flex;align-items:center;gap:12px;height:60px;border-top:1px solid #EBEBEB"><span style="width:24px;height:24px;border-radius:50%;border:1.5px solid #D5D5D5;display:grid;place-items:center;font-size:12px;font-weight:600;color:#4A4947;flex:none">1</span><span style="flex:1;font-size:14px">The problem, from the fridge survey</span></li><li style="display:flex;align-items:center;gap:12px;height:60px;border-top:1px solid #EBEBEB"><span style="width:24px;height:24px;border-radius:50%;border:1.5px solid #D5D5D5;display:grid;place-items:center;font-size:12px;font-weight:600;color:#4A4947;flex:none">2</span><span style="flex:1;font-size:14px">Prototype v3 and the 41/48 result</span></li><li style="display:flex;align-items:center;gap:12px;height:60px;border-top:1px solid #EBEBEB"><span style="width:24px;height:24px;border-radius:50%;border:1.5px solid #D5D5D5;display:grid;place-items:center;font-size:12px;font-weight:600;color:#4A4947;flex:none">3</span><span style="flex:1;font-size:14px">What could come next with Arbel</span></li></ul><p style="font-size:12.5px;color:#63615F;padding-top:14px;border-top:1px solid #EBEBEB">Deck: Prototype v3 · 9 slides</p></div>
+  </div>
+ </section>
+ <aside style="position:absolute;left:904px;top:110px;width:440px">
+  <div style="position:relative;height:248px;border-radius:24px;overflow:hidden;background:#D6D6D6;display:grid;place-items:center;margin-bottom:16px"><div style="display:flex;flex-direction:column;align-items:center;gap:10px"><span style="width:84px;height:84px;border-radius:50%;background:#8EAFF5;color:#272625;display:grid;place-items:center;font-size:30px;font-weight:600">M</span><span style="font-size:12.5px;color:#4A4947">Your camera is off</span></div><span class="chip" style="position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);color:#272625;font-weight:600">You</span><span style="position:absolute;right:14px;bottom:14px;display:flex;gap:8px"><span class="ib" style="background:#fff;border-color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span><span class="ib" aria-label="Turn camera on" style="position:relative;background:#fff;border-color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg><span style="position:absolute;left:50%;top:50%;width:22px;height:2px;background:#272625;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 1.5px #fff"></span></span></span></div>
+  <sc-if value="{{jrQuiet}}" hint-placeholder-val="{{ true }}"><button onClick="{{openJr}}" class="jrinv grow" style="display:block;width:100%;text-align:left;padding:20px 22px;border-radius:20px;background:#fff;border:1px solid #E3E3E3"><span style="display:flex;gap:12px;align-items:center"><jr-head size="34" state="idle" anim="1"></jr-head><span style="font-size:15px;font-weight:600">We’ve got 30 minutes</span></span><span style="display:block;font-size:13.5px;line-height:20px;color:#4A4947;margin-top:10px">Want a quick plan so you make them count?</span><span class="btn bs" style="height:34px;font-size:13px;margin-top:14px">Plan it with Jr.</span></button></sc-if>
+  <sc-if value="{{jrMenu}}" hint-placeholder-val="{{ false }}"><div class="jrcard2 grow"><div style="display:flex;gap:12px;align-items:center"><jr-head size="44" state="listening" anim="1"></jr-head><p style="font-size:15px;line-height:22px">How do you want to use them?</p></div>
+   <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px"><button class="opt" onClick="{{jrPointers}}">Give me a few pointers</button><button class="opt" onClick="{{jrFocus}}">What should we focus on?</button><button class="opt" onClick="{{jrBreathe}}">Let’s take a breath</button><button class="opt" onClick="{{jrGood}}">I’m good, thanks</button></div></div></sc-if>
+  <sc-if value="{{jrPoint}}" hint-placeholder-val="{{ false }}"><div class="jrcard2 grow"><div style="display:flex;gap:12px;align-items:center"><jr-head size="44" state="responding" anim="1"></jr-head><p style="font-size:15px;line-height:22px;font-weight:600">Three things, from your own work</p></div>
+   <ol class="pts">
+    <li><b>Start with the food we throw away, not the sticker.</b> 7 of 12 flatmates binned food last week. That’s the opening.</li>
+    <li><b>Say 41 of 48, then the 7 misses.</b> Rice fooled the sensor. Tal already knows why, and it makes you sound careful.</li>
+    <li><b>Let Roni take the cost question.</b> Dafna will ask about 100k units. Roni has the under ₪4 answer.</li>
+   </ol><button class="btn bs" style="height:36px;padding:0 14px;font-weight:500" onClick="{{jrBack}}">Back</button></div></sc-if>
+  <sc-if value="{{jrFoc}}" hint-placeholder-val="{{ false }}"><div class="jrcard2 grow"><div style="display:flex;gap:12px;align-items:flex-start"><jr-head size="44" state="responding" anim="1"></jr-head><p style="font-size:15px;line-height:22px">One thing: Arbel wants to know if it fits <b style="font-weight:600">Fresh Box</b>. Show the clip on their lid in the first five minutes. Everything else can follow.</p></div><div style="margin-top:14px"><button class="btn bs" style="height:36px;padding:0 14px;font-weight:500" onClick="{{jrBack}}">Back</button></div></div></sc-if>
+  <sc-if value="{{jrBr}}" hint-placeholder-val="{{ false }}"><div class="jrcard2 grow" style="text-align:center;padding:28px 24px 22px"><div class="breath" aria-hidden="true"><span></span><jr-head size="48" state="idle" anim=""></jr-head></div><p style="font-size:17px;line-height:24px;font-weight:600;margin-top:18px">One slow breath. Just you and me.</p><p style="font-size:13px;color:#4A4947;margin-top:4px">In as the circle grows, out as it settles.</p><div style="margin-top:16px"><button class="btn bs" style="height:36px;padding:0 16px;font-weight:500" onClick="{{jrBack}}">Skip</button></div></div></sc-if>
+  <sc-if value="{{jrOk}}" hint-placeholder-val="{{ false }}"><div class="jrcard2 grow" style="display:flex;gap:12px;align-items:center;padding:16px 18px"><jr-head size="40" state="idle" anim="1"></jr-head><p style="font-size:15px;line-height:22px">You know this project better than anyone. I’ll be in the notes.</p></div></sc-if>
+  <sc-if value="{{jrReady}}" hint-placeholder-val="{{ false }}"><div class="grow" style="display:flex;gap:10px;align-items:center;padding:12px 4px;color:#4A4947;font-size:14px"><jr-head size="32" state="idle" anim=""></jr-head>I’ll take notes once you’re in.</div></sc-if>
+ </aside>
+ <div class="proto" role="group" aria-label="Prototype controls, not part of the product">
+  <span style="font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.04em">PROTOTYPE ONLY</span>
+  <button onClick="{{skip}}">Skip to 10:55</button><button onClick="{{reset}}">Back to 10:30</button>
+ </div>
+</div></sc-if>
+<a id="kprev" href="S30-Pitch-prep.dc.html" aria-hidden="true" tabindex="-1" style="display:none">prev</a><a id="knext" href="S32-Deal-offer.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={ph:'wait', s:1800, jr:'quiet', n:1}; }
+  componentDidMount(){ this.ck=setInterval(()=>{ const st=this.state; if(st.ph==='wait'){ const s=st.s-1; if(s<=300) this.setState({s:300, ph:'ready'}); else this.setState({s}); } else if(st.ph==='ready' && st.s>0){ this.setState({s:st.s-1}); } },1000); }
+  componentWillUnmount(){ clearInterval(this.ck); clearInterval(this.iv); }
+  startNotes(){ const N=[{"l": "M", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Maya opened with the fridge survey and the 41/48 result.", "time": "11:06"}, {"l": "D", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Dafna asked about unit cost at 100k. Roni: under \u20aa4 with the v3 board.", "time": "11:14"}, {"l": "T", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Tal walked through the rice data from the Holon lab days.", "time": "11:22"}, {"l": "D", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Dafna wants to bring it to Yael, Arbel\u2019s VP Product.", "time": "11:30"}].length; const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; if(rm){this.setState({n:N});return;} clearInterval(this.iv); this.iv=setInterval(()=>{ if(this.state.n>=N){clearInterval(this.iv);return;} this.setState({n:this.state.n+1}); },1500); }
+  renderVals(){ const st=this.state, s=st.s, mm=String(Math.floor(s/60)).padStart(2,'0'), ss=String(s%60).padStart(2,'0'); const ready=st.ph==='ready', wait=st.ph==='wait';
+    const go=(k)=>()=>this.setState({jr:k});
+    return { notes: [{"l": "M", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Maya opened with the fridge survey and the 41/48 result.", "time": "11:06"}, {"l": "D", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Dafna asked about unit cost at 100k. Roni: under \u20aa4 with the v3 board.", "time": "11:14"}, {"l": "T", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Tal walked through the rice data from the Holon lab days.", "time": "11:22"}, {"l": "D", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Dafna wants to bring it to Yael, Arbel\u2019s VP Product.", "time": "11:30"}].slice(0,st.n), lobby: st.ph!=='live', wait, ready, clockTxt: mm+':'+ss, cdLabel: wait?'Starts in':'Starts in · room open',
+      dafnaSt: ready?'In the room':'Joins at 11:00',
+      jrQuiet: wait && st.jr==='quiet', jrMenu: wait && st.jr==='menu', jrPoint: wait && st.jr==='pointers', jrFoc: wait && st.jr==='focus', jrBr: wait && st.jr==='breathe', jrOk: wait && st.jr==='good', jrReady: ready,
+      openJr: go('menu'), jrPointers: go('pointers'), jrFocus: go('focus'), jrBreathe: go('breathe'), jrGood: go('good'), jrBack: go('menu'),
+      skip: ()=>this.setState({ph:'ready', s:300}), reset: ()=>this.setState({ph:'wait', s:1800, jr:'quiet'}),
+      join: ()=>{ this.setState({ph:'live', n:1}); this.startNotes(); } }; }
+}
+</script>
+</body>
+</html>

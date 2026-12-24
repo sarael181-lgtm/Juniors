@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>19a · NDA heads-up</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+*{text-wrap:pretty}.aj,.aj:active,.aj:hover{background:#EDFE75;border:1.5px solid #16171D}.aj:hover{background:#E2F45C}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#F8F8FA">
+<header style="position:absolute;left:24px;right:24px;top:20px;height:48px;display:flex;align-items:center;justify-content:space-between;z-index:20">
+  <nav aria-label="Main" style="display:flex;align-items:center;gap:6px;height:52px;padding:0 6px 0 22px;background:#fff;border:1px solid #E2E2E2;border-radius:999px"><a href="S01-Home.dc.html" aria-label="juniorz home" style="display:flex;align-items:center"><span style="font:700 17px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.022em">juniorz<span style="color:#5E65F4">.</span></span></a><span aria-hidden="true" style="width:1px;height:20px;background:#E2E2E2;margin:0 12px 0 16px"></span><a href="S01-Home.dc.html" aria-label="Home" style="display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:#4A4947"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg></a><a href="S06-Discover.dc.html" aria-current="page" style="display:flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;background:#16171D;color:#FFFFFF;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"></path></svg>Discover</a><a href="#" aria-label="Projects" style="display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:#4A4947"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a><a href="#" aria-label="People" style="display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:#4A4947"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c.8-4 3.6-6 7-6s6.2 2 7 6M16 3.5a4 4 0 0 1 0 7.5M18.5 15c1.6.9 2.7 2.8 3 6"></path></svg></a></nav>
+  <div style="display:flex;align-items:center;gap:8px"><button class="btn bs aj" aria-label="Ask Jr." title="Ask Jr." style="width:40px;height:40px;padding:0;border-radius:50%;flex:none"><span style="display:grid;place-items:center;flex:none;transform:translate(-1px,-.5px)"><jr-head plain="1" size="30" state="idle" anim=""></jr-head></span></button><button class="ib" aria-label="Notifications"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"></path></svg></button><img src="./assets/eba6a71be4f7a60131faf58453986299.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"></div>
+</header><div class="scroll" style="position:absolute;left:40px;top:84px;width:900px;bottom:0;padding:8px 4px 60px">
+ <a href="S18-Dafna-discover.dc.html" class="btn bs" style="height:36px;font-size:13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Discover</a>
+ <article class="card" style="margin-top:20px;padding:36px 40px 40px;border-radius:22px">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><p class="over">Student initiative · Food &amp; kitchen</p><h1 style="font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.022em;margin-top:8px">Still Good</h1></div><span style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A4947"><span style="display:inline-flex"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:0px"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:-6px"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:-6px"></span>Maya, Roni &amp; Tal</span></div>
+ <div style="display:flex;align-items:flex-start;margin-top:32px"><div style="display:flex;align-items:center;flex:1"><div style="display:flex;flex-direction:column;gap:4px"><span style="width:14px;height:14px;border-radius:50%;background:#5E65F4;border:none;"></span><span style="font-size:13.5px;font-weight:600;margin-top:6px">Idea</span><span style="font-size:12px;color:#63615F">Feb 9</span></div><span style="flex:1;height:1.5px;background:#5E65F4;margin:0 8px"></span></div><div style="display:flex;align-items:center;flex:1"><div style="display:flex;flex-direction:column;gap:4px"><span style="width:14px;height:14px;border-radius:50%;background:#5E65F4;border:none"></span><span style="font-size:13.5px;font-weight:600;margin-top:6px">Team</span><span style="font-size:12px;color:#63615F">Now · since Feb 22</span></div><span style="flex:1;height:1.5px;background:repeating-linear-gradient(90deg,#C8C8C8 0 5px,transparent 5px 10px);margin:0 8px"></span></div><div style="display:flex;align-items:center;flex:1"><div style="display:flex;flex-direction:column;gap:4px"><span style="width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid #C8C8C8;"></span><span style="font-size:13.5px;font-weight:600;margin-top:6px">Prototype</span><span style="font-size:12px;color:#63615F">Next</span></div><span style="flex:1;height:1.5px;background:repeating-linear-gradient(90deg,#C8C8C8 0 5px,transparent 5px 10px);margin:0 8px"></span></div><div style="display:flex;align-items:center;"><div style="display:flex;flex-direction:column;gap:4px"><span style="width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid #C8C8C8;"></span><span style="font-size:13.5px;font-weight:600;margin-top:6px">Pilot</span><span style="font-size:12px;color:#63615F">Later</span></div></div></div>
+ <section style="margin-top:32px;padding-top:28px;border-top:1px solid #EBEBEB"><h2 style="font-size:20px;font-weight:600">What the team shares with companies</h2>
+  <div style="display:grid;grid-template-columns:240px 1fr;gap:28px;margin-top:20px"><div style="height:180px;border-radius:14px;background:#E4E4E4;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#63615F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg><span style="font-size:12px;color:#63615F;margin-top:6px">Early lid sketch</span></div>
+   <div><p class="over">The problem</p><p style="font-size:14px;line-height:21px;margin-top:6px">Once a lid is open, the date on the pack stops meaning anything. 7 of 12 flatmates in the team’s survey threw food out “just in case” last week.</p>
+   <p class="over" style="margin-top:20px">Why it could matter</p><p style="font-size:14px;line-height:21px;margin-top:6px">A tag that reads freshness could ship with any container line.</p></div></div></section>
+ <section style="margin-top:32px;padding-top:28px;border-top:1px solid #EBEBEB"><h2 style="font-size:20px;font-weight:600">What they’re asking industry for</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px"><div style="padding:0 20px 0 0px;"><p style="font-size:14px;font-weight:600">Food-safety know-how</p><p style="font-size:12.5px;color:#4A4947;margin-top:2px">Someone to check how we read freshness.</p></div><div style="padding:0 20px 0 20px;border-left:1px solid #EBEBEB"><p style="font-size:14px;font-weight:600">A lab to test on real food</p><p style="font-size:12.5px;color:#4A4947;margin-top:2px">A few days with real samples.</p></div><div style="padding:0 20px 0 20px;border-left:1px solid #EBEBEB"><p style="font-size:14px;font-weight:600">A partner to try it with customers</p><p style="font-size:12.5px;color:#4A4947;margin-top:2px">Later, once the tag works.</p></div></div></section>
+ <section style="margin-top:32px;padding-top:28px;border-top:1px solid #EBEBEB"><h2 style="font-size:20px;font-weight:600">The team</h2>
+  <div style="display:flex;margin-top:20px"><div style="flex:1;display:flex;gap:10px;align-items:center;padding:4px 20px 4px 0px;"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:13.5px;font-weight:600">Maya Levi</p><p style="font-size:12px;color:#63615F">Industrial design · Shenkar</p></div></div><div style="flex:1;display:flex;gap:10px;align-items:center;padding:4px 20px 4px 20px;border-left:1px solid #EBEBEB"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:13.5px;font-weight:600">Roni Ben-Ami</p><p style="font-size:12px;color:#63615F">Software · Afeka</p></div></div><div style="flex:1;display:flex;gap:10px;align-items:center;padding:4px 20px 4px 20px;border-left:1px solid #EBEBEB"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:13.5px;font-weight:600">Tal Mizrahi</p><p style="font-size:12px;color:#63615F">Food science · Hebrew U</p></div></div></div></section>
+ <section style="margin-top:32px;padding-top:28px;border-top:1px solid #EBEBEB;display:flex;align-items:center;gap:16px"><div style="flex:1"><p class="over">Hidden for now</p><p style="font-size:15px;font-weight:600;margin-top:6px">Action plan &amp; early sketches</p><p style="font-size:13px;color:#4A4947;margin-top:2px">The team shares these when they’re ready.</p></div><button class="btn bs" style="height:36px">View details</button></section>
+ </article>
+</div><aside class="card" style="position:absolute;right:40px;top:148px;width:400px;padding:32px">
+ <div style="display:flex;align-items:center;gap:12px"><jr-head size="34" state="discovering" anim=""></jr-head><p style="font-size:15px;font-weight:600">Why Jr. showed you this</p></div>
+ <p style="font-size:14px;line-height:21px;color:#3A3937;margin-top:20px">Still Good could clip onto your Fresh Box containers. The team already asked for food-safety know-how and a test lab, two things Arbel&nbsp;has.</p>
+ <div style="height:1px;background:#EBEBEB;margin:28px 0 24px"></div>
+ <p style="font-size:13px;line-height:19px;color:#63615F">Students stay in charge of what they share. Support offers go to the whole&nbsp;team.</p>
+ <div style="display:flex;gap:10px;margin-top:28px"><button class="btn bs" style="flex:1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>Save for later</button><a href="S20-Offer.dc.html" class="btn bp" style="flex:1.3">Offer support<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+ <p style="font-size:12px;color:#63615F;margin-top:20px;display:flex;align-items:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>NDA signed by Arbel Kitchen</p>
+</aside><div class="fade" style="position:absolute;inset:0;background:rgba(39,38,37,.42);z-index:60"></div>
+<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;display:flex;align-items:flex-end">
+ <div role="dialog" aria-modal="true" aria-labelledby="ndat" class="card in" style="width:500px;padding:36px;border-radius:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)">
+  <span style="width:48px;height:48px;border-radius:50%;background:#ECEDFE;color:#5E65F4;display:grid;place-items:center;margin-bottom:20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l7.500 2.800V11c0 4.700-3.100 8.300-7.500 10-4.400-1.700-7.500-5.300-7.500-10V5.800zM8.800 12l2.300 2.300 4.200-4.400"></path></svg></span><p style="font-size:12.5px;font-weight:600;color:#4A4947;display:flex;align-items:center;gap:8px">A quick heads-up from Jr.</p>
+  <h2 id="ndat" style="font-size:24px;line-height:30px;font-weight:600;letter-spacing:-0.015em;margin-top:8px">Before you read Still Good</h2>
+  <p style="font-size:14.5px;line-height:22px;color:#3A3937;margin-top:14px">Arbel signed juniorz’s NDA when it joined. What Still Good shares here stays here: read it, but don’t copy it, download it or use it outside your work with the team.</p>
+  <p style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A4947;margin-top:24px;padding-top:20px;border-top:1px solid #EBEBEB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#272625" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>NDA signed by Arbel Kitchen</p>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:28px"><a href="S18-Dafna-discover.dc.html" class="btn bs">Not now</a><a href="S19b-Initiative.dc.html" class="btn bp">Got it, show me</a></div>
+ </div>
+</div>
+<a id="kprev" href="S18-Dafna-discover.dc.html" aria-hidden="true" tabindex="-1" style="display:none">prev</a><a id="knext" href="S19b-Initiative.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

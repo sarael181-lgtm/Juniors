@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>01 · Home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+.card.recede{transition:opacity .3s,transform .35s cubic-bezier(.22,1,.36,1),border-color .15s}
+header.recede{transition:opacity .25s}
+.more{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#272625}.more svg{transition:transform .15s}.more:hover svg{transform:translate(2px,-2px)}
+.lift{transition:background .15s,border-color .15s}a.lift:hover{border-color:#BABABA}a.lift:hover .btn{border-color:#ABABAB}
+.person{border-radius:14px;transition:background .15s}.person:hover{background:#F2F2F2}
+.bg{background:transparent}.bg:hover{background:#EFEFEF}
+.create{transition:box-shadow .2s}
+.rec{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 16px;flex:none;border-radius:999px;background:rgba(255,255,255,.95);color:#272625;font-size:14px;font-weight:500;border:1px solid transparent;transition:background .15s}.rec:hover{background:#fff}.rec svg{transition:transform .15s}.rec:hover svg{transform:translate(2px,-2px)}
+.plusb{position:absolute;right:-100px;bottom:-100px;width:280px;height:280px;border-radius:50%;background:#EDFE75;color:#272625;display:flex;align-items:flex-start;justify-content:flex-start;padding:84px 0 0 84px;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}.plusb:hover{transform:scale(1.05);box-shadow:0 20px 40px -18px rgba(39,38,37,.35)}.plusb:hover svg{transform:rotate(90deg)}.plusb svg{transition:transform .25s cubic-bezier(.22,1,.36,1)}.plusb:active{transform:scale(.97)}.plusb:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.r:has(.plusb:hover) .card.recede{opacity:.75}
+body.morph-leave .recede{opacity:0!important;transform:scale(.98)}
+body.morph-leave .create>*{opacity:0;transition:opacity .2s}
+.morph-return .recede{opacity:0!important;transform:scale(.98);transition:none}
+@media (prefers-reduced-motion: reduce){.card.recede,.plusb,header.recede{transition:none}}*{text-wrap:pretty}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#F8F8FA">
+<main style="position:absolute;left:24px;right:24px;top:24px;bottom:24px;display:grid;gap:16px;grid-template-columns:316px 1fr 316px;grid-template-rows:1fr 240px;grid-template-areas:'l c b' 'w x o'">
+<section class="card recede" style="grid-area:l;padding:20px 22px;display:flex;flex-direction:column;min-height:0;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="font-size:15px;line-height:20px;font-weight:600">Your last project</h2><a href="#" class="more">View all<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+  <a href="#" class="lift" style="display:flex;flex-direction:column;flex:1;min-height:0">
+<div style="border-radius:14px;background:#EFEFEF;flex:1;min-height:150px;display:grid;place-items:center">
+  <svg width="170" height="136" viewBox="0 0 120 96" fill="none" aria-hidden="true"><path d="M60 6c-16 0-26 10-26 22h52C86 16 76 6 60 6z" fill="#fff" stroke="#BABABA"></path><path d="M60 28v52" stroke="#BABABA" stroke-width="2"></path><ellipse cx="60" cy="86" rx="22" ry="5" fill="#fff" stroke="#BABABA"></ellipse><circle cx="60" cy="34" r="5" fill="#305DBD"></circle></svg>
+</div>
+<p style="font-size:18px;line-height:24px;font-weight:600;letter-spacing:-0.007em;margin-top:16px">Lamp for one</p>
+<p style="font-size:13.5px;line-height:20px;color:#4A4947;margin-top:2px">Finished last week</p>
+
+</a>
+</section>
+<section class="create" style="grid-area:c;border-radius:24px;background:#5E65F4;color:#FFFFFF;padding:36px 44px 32px;position:relative;overflow:hidden;display:flex;flex-direction:column">
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:24px">
+    <div><p aria-label="juniorz" style="font: 700 30px/1 'Plus Jakarta Sans',sans-serif; letter-spacing: -0.03em; color: #FFFFFF; margin-bottom: 43px; font-family: Poppins, sans-serif; font-size: 22px">JUNIORZ<span aria-hidden="true" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#EDFE75;margin-left:3px"></span></p><h1 style="font-family:'Poppins','Plus Jakarta Sans',sans-serif;font-size:50px;line-height:58px;font-weight:600;letter-spacing:-0.02em">Got an idea?<br>Let’s make it real.</h1>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:56px"><span style="flex:none;display:grid;place-items:center;width:54px;height:54px"><jr-head plain="1" size="54" state="responding" anim="1"></jr-head></span><span style="color:#FFFFFF;font-size:17px;font-weight:600;white-space:nowrap">Not sure where to start? Try one of these.</span></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><a href="S02a-Idea.dc.html" data-tr="#5E65F4" class="rec">Something that bugs you<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></a><a href="S02a-Idea.dc.html" data-tr="#5E65F4" class="rec">A problem on campus<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></a><span style="flex-basis:100%;height:0"></span><a href="S02a-Idea.dc.html" data-tr="#5E65F4" class="rec">A company brief<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div></div>
+  </div>
+  <div style="margin-top:auto;display:flex;align-items:center;justify-content:flex-end;gap:20px">
+        <a href="S02a-Idea.dc.html" data-tr="#EDFE75" data-tr-from=".create" class="plusb" aria-label="Start a new project"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 5v14M5 12h14"></path></svg></a>
+  </div>
+</section>
+<section class="card recede" style="grid-area:b;padding:20px 22px;display:flex;flex-direction:column;min-height:0;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="font-size:15px;line-height:20px;font-weight:600">Company briefs</h2><a href="#" class="more">Explore<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+  <a href="#" class="lift" style="border-radius:14px;background:#EFEFEF;flex:1;min-height:150px;display:grid;place-items:center"><svg width="150" height="118" viewBox="0 0 120 94" fill="none" aria-hidden="true"><path d="M48 26v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8" stroke="#BABABA" stroke-width="2"></path><rect x="24" y="26" width="72" height="52" rx="6" fill="#fff" stroke="#BABABA"></rect><path d="M24 46h72" stroke="#BABABA"></path><circle cx="60" cy="46" r="5" fill="#305DBD"></circle></svg></a><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px"><a href="#" class="lift" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 16px;border-radius:999px;border:1px solid #E3E3E3;font-size:14px;font-weight:500;white-space:nowrap">Reusable farm crates<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></a><a href="#" class="lift" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 16px;border-radius:999px;border:1px solid #E3E3E3;font-size:14px;font-weight:500;white-space:nowrap">Kid-friendly packaging<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+</section>
+<section class="card recede" style="grid-area:o;padding:20px 22px;display:flex;flex-direction:column;min-height:0;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="font-size:15px;line-height:20px;font-weight:600">Open projects for you</h2></div>
+  <a href="S06-Discover.dc.html" class="lift" style="border-radius:14px;background:#EFEFEF;flex:1;min-height:70px;display:grid;place-items:center"><svg width="160" height="94" viewBox="0 0 116 68" fill="none" aria-hidden="true"><path d="M30 8h20l6 6h30a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#fff" stroke="#BABABA"></path><path d="M20 18h20l6 6h30a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="#fff" stroke="#BABABA"></path><path d="M16 32h64" stroke="#BABABA"></path><circle cx="68" cy="45" r="5" fill="#305DBD"></circle></svg></a>
+</section>
+<section class="card recede" style="grid-area:w;padding:20px 22px;display:flex;flex-direction:column;min-height:0;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="font-size:15px;line-height:20px;font-weight:600">Your profile</h2></div>
+  <a href="M09-Profile.dc.html" class="lift" style="display:flex;flex-direction:column;flex:1;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:12px"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><div><p style="font-size:16px;font-weight:600">Maya Levi</p><p style="font-size:13.5px;color:#4A4947">Industrial design · Shenkar</p></div></div>
+<div style="margin-top:auto"><div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;line-height:19px;color:#272625"><span>Profile <b style="font-weight:600">80%</b> ready</span><span style="color:#272625;font-weight:500;display:inline-flex;align-items:center;gap:4px">Complete it<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></div><div style="position:relative;height:6px;border-radius:999px;background:#EBEBEB;margin-top:10px"><div style="position:absolute;inset:0 20% 0 0;border-radius:999px;background:#305DBD"></div><span style="position:absolute;left:80%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#305DBD;box-shadow:0 0 0 2px #fff"></span></div></div></a>
+</section>
+<div style="grid-area:x;display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0"><section class="card recede" style="grid-area:auto;padding:20px 22px;display:flex;flex-direction:column;min-height:0;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="font-size:15px;line-height:20px;font-weight:600">Upcoming events</h2><a href="#" class="more">See all<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+  <a href="#" class="lift" style="display:flex;flex-direction:column;flex:1;min-height:0"><div style="border-radius:14px;background:#EFEFEF;flex:1;min-height:70px;display:grid;place-items:center"><svg width="96" height="84" viewBox="0 0 80 70" fill="none" aria-hidden="true"><path d="M26 6v10M54 6v10" stroke="#BABABA" stroke-width="2" stroke-linecap="round"></path><rect x="12" y="11" width="56" height="52" rx="6" fill="#fff" stroke="#BABABA"></rect><path d="M12 25h56" stroke="#BABABA"></path><text x="40" y="52" text-anchor="middle" font-family="inherit" font-size="20" font-weight="600" fill="#272625">22</text><circle cx="66" cy="13" r="5" fill="#305DBD"></circle></svg></div><p style="font-size:15px;line-height:20px;font-weight:600;margin-top:12px">Food-tech meetup</p><p style="font-size:13px;color:#4A4947;margin-top:2px">Dec 22 · Technion · 18:00</p></a>
+</section><section class="card recede" style="grid-area:auto;padding:20px 22px;display:flex;flex-direction:column;min-height:0;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="font-size:15px;line-height:20px;font-weight:600">Across campuses</h2></div>
+  <a href="S06-Discover.dc.html" class="lift" style="flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 8px 0 0">
+<div><p style="font-size:40px;line-height:1;font-weight:500;letter-spacing:-0.022em">48</p><p style="font-size:13px;line-height:18px;color:#4A4947;margin-top:6px">teams forming<br>across 6 campuses</p></div>
+<div aria-hidden="true" style="display:grid;grid-template-columns:repeat(5,12px);gap:10px"><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#305DBD;border:1px solid #305DBD"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i><i style="width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #BABABA"></i></div>
+</a>
+</section></div>
+</main>
+
+<a id="knext" href="S02a-Idea.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

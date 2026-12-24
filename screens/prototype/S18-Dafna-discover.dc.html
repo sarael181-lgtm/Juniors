@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>18 · Dafna discovers</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+.dc{transition:transform .25s cubic-bezier(.22,1,.36,1)}.dc:hover{transform:translateY(-3px)}*{text-wrap:pretty}.aj,.aj:active,.aj:hover{background:#EDFE75;border:1.5px solid #16171D}.aj:hover{background:#E2F45C}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#F8F8FA">
+<div style="position:absolute;inset:0;background-image:radial-gradient(#DADADA 1px,transparent 1px);background-size:22px 22px"><div style="position:absolute;inset:0;transform:translateY(48px)"><svg aria-hidden="true" width="1600" height="900" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible"><path d="M832 330 C 1000 330, 1100 300, 1250 300" fill="none" stroke="#5E65F4" stroke-width="1.5" stroke-dasharray="5 6"></path><circle cx="832" cy="330" r="4" fill="#5E65F4"></circle><circle cx="1250" cy="300" r="4" fill="#5E65F4"></circle><path d="M832 470 C 950 470, 950 555, 1060 555" fill="none" stroke="#5E65F4" stroke-width="1.5" stroke-dasharray="5 6"></path><circle cx="832" cy="470" r="4" fill="#5E65F4"></circle><circle cx="1060" cy="555" r="4" fill="#5E65F4"></circle></svg><span style="position:absolute;left:1048px;top:315px;transform:translate(-50%,-50%) rotate(-6.6deg);font-size:11.5px;color:#305DBD;background:#fff;border:1px solid #E2E2E2;border-radius:999px;padding:3px 10px;white-space:nowrap">Same topic · Food</span><span style="position:absolute;left:949px;top:512.5px;transform:translate(-50%,-50%) rotate(36.7deg);font-size:11.5px;color:#305DBD;background:#fff;border:1px solid #E2E2E2;border-radius:999px;padding:3px 10px;white-space:nowrap">Fits your Fresh Box line</span><div class="dc" style="position:absolute;left:260px;top:150px;width:210px;height:170px">
+ <div class="card" style="position:absolute;inset:0;padding:10px 10px 16px;border-radius:18px;display:flex;flex-direction:column;gap:12px;">
+  <div style="position:relative;flex:1;min-height:0;border-radius:10px;background:#E4E4E4;display:grid;place-items:center;color:#63615F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg><span class="tag" style="position:absolute;top:8px;right:8px;background:#fff;color:#4A4947">Home</span></div>
+  <div style="flex:none;padding:0 6px"><p style="font-size:11px;line-height:14px;font-weight:500;color:#63615F">Student project</p><p style="font-size:15px;font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-top:6px">Plant Pal</p><p style="font-size:12px;line-height:16px;color:#63615F;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">A pot that tells you when to water.</p></div>
+ </div>
+</div><div class="dc" style="position:absolute;left:930px;top:90px;width:210px;height:170px">
+ <div class="card" style="position:absolute;inset:0;padding:10px 10px 16px;border-radius:18px;display:flex;flex-direction:column;gap:12px;">
+  <div style="position:relative;flex:1;min-height:0;border-radius:10px;background:#E4E4E4;display:grid;place-items:center;color:#63615F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg><span class="tag" style="position:absolute;top:8px;right:8px;background:#fff;color:#4A4947">Energy</span></div>
+  <div style="flex:none;padding:0 6px"><p style="font-size:11px;line-height:14px;font-weight:500;color:#63615F">Student project</p><p style="font-size:15px;font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-top:6px">Solar Bench</p><p style="font-size:12px;line-height:16px;color:#63615F;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Charges phones in the park.</p></div>
+ </div>
+</div><div class="dc" style="position:absolute;left:1250px;top:140px;width:210px;height:250px">
+ <div class="card" style="position:absolute;inset:0;padding:10px 10px 16px;border-radius:18px;display:flex;flex-direction:column;gap:12px;">
+  <div style="position:relative;flex:1;min-height:0;border-radius:10px;background:#E4E4E4;display:grid;place-items:center;color:#63615F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg><span class="tag" style="position:absolute;top:8px;right:8px;background:#fff;color:#4A4947">Food tech</span></div>
+  <div style="flex:none;padding:0 6px"><p style="font-size:11px;line-height:14px;font-weight:500;color:#63615F">Student project</p><p style="font-size:19px;font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-top:6px">Rooftop compost</p><p style="font-size:12px;line-height:16px;color:#63615F;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Shared compost for city roofs.</p></div>
+ </div>
+</div><div class="dc" style="position:absolute;left:-20px;top:370px;width:230px;height:260px">
+ <div class="card" style="position:absolute;inset:0;padding:10px 10px 16px;border-radius:18px;display:flex;flex-direction:column;gap:12px;">
+  <div style="position:relative;flex:1;min-height:0;border-radius:10px;background:#E4E4E4;display:grid;place-items:center;color:#63615F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg><span class="tag" style="position:absolute;top:8px;right:8px;background:#fff;color:#4A4947">Kids</span></div>
+  <div style="flex:none;padding:0 6px"><p style="font-size:11px;line-height:14px;font-weight:500;color:#63615F">Student project</p><p style="font-size:19px;font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-top:6px">Clay Kit for Kids</p><p style="font-size:12px;line-height:16px;color:#63615F;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Air-dry kits that teach simple tools.</p></div>
+ </div>
+</div><div class="dc" style="position:absolute;left:300px;top:540px;width:210px;height:170px">
+ <div class="card" style="position:absolute;inset:0;padding:10px 10px 16px;border-radius:18px;display:flex;flex-direction:column;gap:12px;">
+  <div style="position:relative;flex:1;min-height:0;border-radius:10px;background:#E4E4E4;display:grid;place-items:center;color:#63615F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg><span class="tag" style="position:absolute;top:8px;right:8px;background:#fff;color:#4A4947">Mobility</span></div>
+  <div style="flex:none;padding:0 6px"><p style="font-size:11px;line-height:14px;font-weight:500;color:#63615F">Student project</p><p style="font-size:15px;font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-top:6px">Night Bus Display</p><p style="font-size:12px;line-height:16px;color:#63615F;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">The last bus, for real.</p></div>
+ </div>
+</div><div class="dc" style="position:absolute;left:1060px;top:440px;width:320px;height:230px">
+ <div class="card" style="position:absolute;inset:0;padding:10px 10px 16px;border-radius:18px;display:flex;flex-direction:column;gap:12px;">
+  <div style="position:relative;flex:1;min-height:0;border-radius:10px;background:#E4E4E4;display:grid;place-items:center;color:#63615F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg><span class="tag" style="position:absolute;top:8px;right:8px;background:#fff;color:#4A4947">Food tech</span></div>
+  <div style="flex:none;padding:0 6px"><p style="font-size:11px;line-height:14px;font-weight:500;color:#63615F">Industry project · yours</p><p style="font-size:19px;font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-top:6px">Fresh Box</p><p style="font-size:12px;line-height:16px;color:#63615F;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Your team’s brief: containers that keep food fresh longer.</p></div>
+ </div>
+</div><div class="dc" style="position:absolute;left:572px;top:240px;width:260px;height:320px">
+ <div class="card" style="position:absolute;inset:0;padding:14px 14px 22px;border-radius:18px;display:flex;flex-direction:column;gap:16px;border:1.5px solid #5E65F4;box-shadow:0 0 0 6px rgba(94,101,244,.10),0 30px 50px -30px rgba(94,101,244,.5)">
+  <div style="position:relative;flex:1;min-height:0;border-radius:14px;background:#E4E4E4;display:grid;place-items:center;color:#63615F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg><span class="tag" style="position:absolute;top:8px;right:8px;background:#fff;color:#4A4947">Food &amp; kitchen</span></div>
+  <div style="flex:none;padding:0 10px"><p style="font-size:12px;line-height:14px;font-weight:500;color:#63615F">Student project · Team stage</p><p style="font-size:24px;font-weight:600;letter-spacing:-0.01em;line-height:1.2;margin-top:6px">Still Good</p><p style="font-size:13.5px;line-height:19px;color:#63615F;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">A lid tag that shows how fresh opened food still is.</p></div>
+ </div><div class="in3" style="position:absolute;left:0;top:calc(100% + 14px);width:270px"><div class="jrnote" style="background:#EDFE75;border-color:#EDFE75;padding:12px 14px;display:flex;gap:10px;align-items:center"><jr-head plain="1" size="40" state="discovering" anim=""></jr-head><p style="font-size:12.5px;line-height:17px;color:#272625;font-weight:450"><b style="display:block;font-size:13.5px;line-height:18px;font-weight:600;margin-bottom:2px">Jr. suggests</b>Close to your Fresh Box line</p></div></div>
+</div></div></div><header style="position:absolute;left:24px;right:24px;top:20px;height:48px;display:flex;align-items:center;justify-content:space-between;z-index:20">
+  <nav aria-label="Main" style="display:flex;align-items:center;gap:6px;height:52px;padding:0 6px 0 22px;background:#fff;border:1px solid #E2E2E2;border-radius:999px"><a href="S01-Home.dc.html" aria-label="juniorz home" style="display:flex;align-items:center"><span style="font:700 17px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.022em">juniorz<span style="color:#5E65F4">.</span></span></a><span aria-hidden="true" style="width:1px;height:20px;background:#E2E2E2;margin:0 12px 0 16px"></span><a href="S01-Home.dc.html" aria-label="Home" style="display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:#4A4947"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg></a><a href="S06-Discover.dc.html" aria-current="page" style="display:flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;background:#16171D;color:#FFFFFF;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"></path></svg>Discover</a><a href="#" aria-label="Projects" style="display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:#4A4947"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a><a href="#" aria-label="People" style="display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:#4A4947"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c.8-4 3.6-6 7-6s6.2 2 7 6M16 3.5a4 4 0 0 1 0 7.5M18.5 15c1.6.9 2.7 2.8 3 6"></path></svg></a></nav>
+  <div style="display:flex;align-items:center;gap:8px"><button class="btn bs" style="height:40px;padding:0 16px 0 14px;gap:8px;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filter</button><button class="btn bs aj" aria-label="Ask Jr." title="Ask Jr." style="width:40px;height:40px;padding:0;border-radius:50%;flex:none"><span style="display:grid;place-items:center;flex:none;transform:translate(-1px,-.5px)"><jr-head plain="1" size="30" state="idle" anim=""></jr-head></span></button><button class="ib" aria-label="Notifications"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"></path></svg></button><img src="./assets/eba6a71be4f7a60131faf58453986299.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"></div>
+</header><p style="position:absolute;left:28px;bottom:36px;font-size:12px;color:#63615F;z-index:10">Drag to explore in any direction</p><div class="in3" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:780px;padding:16px 16px 16px 24px;border-radius:20px;background:#fff;border:1px solid #E2E2E2;box-shadow:0 24px 50px -28px rgba(39,38,37,.4);display:flex;align-items:center;gap:24px;z-index:12">
+ <div style="flex:1;min-width:0"><p style="font-size:16px;line-height:22px;font-weight:600;display:flex;align-items:center;gap:8px">Still Good</p><p style="font-size:13px;line-height:18px;color:#63615F;margin-top:4px;white-space:nowrap">Student project · Team stage · formed Feb 22</p></div>
+ <div style="display:flex;gap:20px;padding:0 24px;border-left:1px solid #EBEBEB;border-right:1px solid #EBEBEB"><div><p style="font-size:20px;line-height:24px;font-weight:600">3</p><p style="font-size:12px;line-height:16px;color:#63615F">students</p></div><div><p style="font-size:20px;line-height:24px;font-weight:600">2</p><p style="font-size:12px;line-height:16px;color:#63615F">asks you can meet</p></div></div>
+ <a href="S19a-NDA.dc.html" class="btn bp" style="height:44px">Open project<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div><div class="story" style="background:#8EAFF5;color:#272625" aria-hidden="true">
+  <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px" class="in">
+    <img src="./assets/eba6a71be4f7a60131faf58453986299.jpg" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 6px rgba(255,255,255,.25);font-size:28px"><p style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Two weeks later</p>
+    <h2 style="font-size:44px;line-height:50px;font-weight:700;letter-spacing:-0.026em;max-width:760px">Dafna is looking for students to back.</h2>
+    <p style="font-size:16px;line-height:24px;opacity:.85;max-width:520px">Head of Product Innovation at Arbel Kitchen. Her team makes Fresh Box food containers.</p>
+  </div>
+  <svg width="1440" height="900" viewBox="0 0 1440 900" style="position:absolute;inset:0;pointer-events:none" aria-hidden="true"><path d="M-20 700 C 300 560, 520 820, 820 660 S 1300 520, 1480 600" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.5" stroke-dasharray="6 7"></path><circle cx="820" cy="660" r="5" fill="#5E65F4"></circle></svg>
+</div>
+<a id="kprev" href="S17-Pact-call.dc.html" aria-hidden="true" tabindex="-1" style="display:none">prev</a><a id="knext" href="S19a-NDA.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

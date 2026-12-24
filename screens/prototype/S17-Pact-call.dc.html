@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>17 · Team pact call</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./jr2.js"></script>
+<script src="./nav.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}
+.r{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#272625;-webkit-font-smoothing:antialiased;position:relative;overflow:hidden;box-sizing:border-box}
+.r *{box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px/1 'Plus Jakarta Sans',sans-serif;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ib:focus-visible{outline:3px solid rgba(94,101,244,.45);outline-offset:2px}
+.bp{background:#5E65F4;color:#FFFFFF;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}.bp:hover{background:#4F56E6}
+.bs{background:#fff;border-color:#D5D5D5;color:#272625}.bs:hover{border-color:#ABABAB}
+.bi{background:#5E65F4;color:#FFFFFF}.bi:hover{background:#4F56E6}
+.by{background:#EDFE75;color:#272625}.by:hover{background:#E1F45F}
+.bt{color:#4A4947;padding:0 10px}.bt:hover{color:#272625}
+.boff{background:#E8E8E8;color:#63615F;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid #E2E2E2;transition:border-color .15s;flex:none}.ib:hover{border-color:#ABABAB}
+.card{background:#fff;border:1px solid #E3E3E3;border-radius:20px}
+a.card,button.card{transition:border-color .15s,box-shadow .2s}a.card:hover,button.card:hover{border-color:#C6C6C6;box-shadow:0 8px 24px -16px rgba(39,38,37,.35)}
+.over{font:500 12.5px/16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;color:#63615F}
+.hl{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+.hlx{background:linear-gradient(transparent 58%,#EDFE75 58%,#EDFE75 94%,transparent 94%) no-repeat 0 0/0% 100%;animation:sweep .7s .25s cubic-bezier(.65,0,.35,1) forwards;padding:0 2px;margin:0 -2px}
+@keyframes sweep{to{background-size:100% 100%}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap;letter-spacing:.01em}
+.seat{border:1.5px dashed #B5B5B5;border-radius:50%;display:grid;place-items:center;color:#4A4947;background:rgba(255,255,255,.7)}
+.thread{background-image:linear-gradient(90deg,#5E65F4 50%,transparent 50%);background-size:8px 1.5px;background-repeat:repeat-x;height:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.jrnote{background:#fff;border:1px solid #E3E3E3;border-radius:16px;position:relative}
+.jrlive{width:7px;height:7px;border-radius:50%;background:#5E65F4;box-shadow:0 0 0 0 rgba(94,101,244,.5);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(94,101,244,0)}100%{box-shadow:0 0 0 0 rgba(94,101,244,0)}}
+.in,.in2,.in3,.in4{animation:rise .2s ease-out backwards}
+@keyframes rise{from{opacity:0}}
+.grow{animation:grow .3s cubic-bezier(.2,0,0,1) backwards}@keyframes grow{from{opacity:0;transform:translateY(6px)}}
+.panelin{animation:panelin .3s cubic-bezier(.2,0,0,1) backwards}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}}
+.pop{animation:pop .36s cubic-bezier(.2,0,0,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.fade{animation:fade .5s ease backwards}@keyframes fade{from{opacity:0}}
+.ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5E65F4;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{opacity:.55;transform:scale(.85)}to{opacity:0;transform:scale(1.3)}}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spark{animation:sparkin .7s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes sparkin{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+.story{position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:storyout .45s 1.9s cubic-bezier(.4,0,1,1) forwards;cursor:pointer}
+@keyframes storyout{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wave i{display:inline-block;width:3px;border-radius:2px;background:#5E65F4;margin-right:5px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid #272625;animation:typing 2.4s steps(40,end) backwards,caret .8s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+:focus-visible{outline:3px solid rgba(94,101,244,.35);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story{display:none}}
+[style*="opacity:"]{transition:opacity .8s}*{text-wrap:pretty}</style>
+</helmet>
+<div class="r" style="width:1440px;height:900px;background:#E9E9E9">
+<div style="position:absolute;left:28px;top:24px;color:#272625"><h1 style="font-size:24px;line-height:30px;font-weight:600;letter-spacing:-0.015em">Team pact call</h1><p style="font-size:13px;color:#4A4947;margin-top:4px;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#FF6E00;box-shadow:0 0 0 3px rgba(255,110,0,.2)"></span>Live now · Fri 5 Mar, 18:30</p></div>
+<div style="position:absolute;left:24px;top:96px;width:1000px;display:flex;gap:12px"><div style="position:relative;flex:1;height:178px;border-radius:16px;background:#8EAFF5;display:grid;place-items:center"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span class="chip" style="position:absolute;top:12px;right:12px;background:#fff;color:#272625;height:24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#272625" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Speaking</span><span class="chip" style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#272625;height:24px"><b style="font-weight:600">Maya</b>&nbsp;· You</span></div><div style="position:relative;flex:1;height:178px;border-radius:16px;background:#D6D6D6;display:grid;place-items:center"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span class="chip" style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#272625;height:24px"><b style="font-weight:600">Roni</b>&nbsp;· Developer</span></div><div style="position:relative;flex:1;height:178px;border-radius:16px;background:#D6D6D6;display:grid;place-items:center"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><span class="chip" style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#272625;height:24px"><b style="font-weight:600">Tal</b>&nbsp;· Food technologist</span></div></div>
+<div style="position:absolute;left:24px;top:286px;width:1000px;height:520px;border-radius:16px;background:#D6D6D6;overflow:hidden"><div style="position:absolute;left:0;right:0;top:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#272625;font-size:12.5px"><span style="display:flex;align-items:center;gap:8px"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;"><b style="font-weight:600">Maya is sharing</b><span style="color:#4A4947">· Team pact</span></span><span class="chip" style="height:26px;background:#5E65F4;color:#FFFFFF;font-size:12px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"></path></svg>Sharing screen</span></div>
+<div style="position:absolute;left:16px;right:16px;top:44px;bottom:16px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #5E65F4">
+ <div style="height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#EBEBEB;border-bottom:1px solid #E2E2E2"><i style="width:8px;height:8px;border-radius:50%;background:#D5D5D5"></i><i style="width:8px;height:8px;border-radius:50%;background:#D5D5D5"></i><i style="width:8px;height:8px;border-radius:50%;background:#D5D5D5"></i><span style="margin:0 auto;height:18px;padding:0 14px;border-radius:6px;background:#fff;font-size:10.5px;color:#63615F;display:flex;align-items:center">juniorz.app/still-good/pact</span></div>
+<div style="position:absolute;left:0;right:0;top:30px;bottom:0;background:#F8F8FA;padding:18px 28px;color:#272625;overflow:hidden">
+ <div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px;height:34px;padding:0 16px;background:#fff;border:1px solid #E2E2E2;border-radius:999px;font-size:11.5px"><span style="display:inline-block;transform:scale(.8);transform-origin:left center;margin-right:-10px"><span style="font:700 17px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.022em">juniorz<span style="color:#5E65F4">.</span></span></span><span style="width:1px;height:14px;background:#E2E2E2;margin:0 4px"></span><span style="color:#4A4947">Still Good</span><span style="color:#4A4947">/</span><span style="font-weight:600">Team pact</span></span><span style="display:inline-flex"><img src="./assets/b10bbfb620e1f8169bcdc94c745bb4cb.jpg" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:0px"><img src="./assets/eed2e153993becaf49be091545e696e3.jpg" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:-6px"><img src="./assets/e74d5e5978cd0d78c19f02e467f0e0df.jpg" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;display:inline-block;background:#E3E3E3;box-shadow:0 0 0 2px #fff;margin-left:-6px"></span></div>
+ <p style="font-size:11.5px;color:#63615F;margin-top:20px;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#63615F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"></path></svg>Team pact · Draft for signing</p>
+ <h2 style="font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.011em;margin-top:4px">How we build Still Good together</h2>
+ <div class="card" style="margin-top:16px;padding:20px;border-radius:16px">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"><div style=""><p style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E65F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.4-3.6 3-5.5 6.5-5.5s6.1 1.900 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c2 .7 3.200 2.500 3.500 5.200"></path></svg>Built together</p><p style="font-size:11.5px;line-height:17px;color:#4A4947;margin-top:8px">Maya leads design and tests, Roni the app and sensor, Tal the food tests.</p></div><div style="padding-left:20px;border-left:1px solid #EBEBEB"><p style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E65F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20.500 14.500A9 9 0 1 1 9.500 3.500V14.500z"></path><path d="M13.500 3a8 8 0 0 1 7.500 7.500h-7.500z"></path></svg>Shared fairly</p><p style="font-size:11.5px;line-height:17px;color:#4A4947;margin-top:8px">Any income is split 40/30/30. Maya started it, so she holds a little more.</p></div><div style="padding-left:20px;border-left:1px solid #EBEBEB"><p style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E65F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 9.500a8 8 0 0 1 14-3L20 8.500M20 4v4.500h-4.500M20 14.500a8 8 0 0 1-14 3L4 15.500M4 20v-4.500h4.500"></path></svg>Changed together</p><p style="font-size:11.5px;line-height:17px;color:#4A4947;margin-top:8px">Any change to the split needs all three of us, in writing.</p></div></div>
+  <div style="display:flex;height:28px;border-radius:8px;overflow:hidden;margin-top:20px;font-size:11px;font-weight:600"><span style="flex:40;background:#A9C4FA;color:#272625;display:grid;place-items:center">Maya 40%</span><span style="flex:30;background:#FFCFA8;color:#272625;display:grid;place-items:center">Roni 30%</span><span style="flex:30;background:#FEB6EE;color:#272625;display:grid;place-items:center">Tal 30%</span></div>
+ </div>
+<p style="font-size:13px;font-weight:600;margin-top:20px;display:flex;align-items:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E65F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"></path></svg>Signatures</p>
+ <div style="display:flex;gap:12px;margin-top:10px"><div style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid #E2E2E2;background:#fff"><p style="font-size:11px;color:#63615F">Tal Mizrahi</p><p style="font:italic 500 20px/28px Georgia,serif;color:#272625;height:28px;opacity:{{sT}}">Tal</p></div><div style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid #E2E2E2;background:#fff"><p style="font-size:11px;color:#63615F">Roni Ben-Ami</p><p style="font:italic 500 20px/28px Georgia,serif;color:#272625;height:28px;opacity:{{sR}}">Roni</p></div><div style="flex:1;padding:12px 16px;border-radius:12px;border:1px solid #E2E2E2;background:#fff"><p style="font-size:11px;color:#63615F">Maya Levi</p><p style="font:italic 500 20px/28px Georgia,serif;color:#272625;height:28px;opacity:{{sM}}">Maya</p></div></div>
+</div></div></div>
+<aside style="position:absolute;right:24px;top:96px;width:368px;border-radius:22px;background:#fff;padding:28px"><div style="display:flex;gap:12px;align-items:center"><span style="width:46px;height:46px;display:grid;place-items:center;flex:none"><jr-head plain="1" size="46" state="idle" anim=""></jr-head></span><div><p style="font-size:16px;line-height:21px;font-weight:600;display:flex;align-items:center;gap:7px">Jr. is taking notes <span class="jrlive"></span></p><p style="font-size:12.5px;color:#63615F;margin-top:2px">Your call with Roni and Tal</p></div></div>
+<p style="font-size:12.5px;font-weight:600;color:#63615F;margin-top:28px;padding-top:24px;border-top:1px solid #EBEBEB">Agenda</p>
+<ul style="display:flex;flex-direction:column;gap:14px;margin-top:14px"><li style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#63615F;text-decoration:line-through"><span style="width:22px;height:22px;border-radius:50%;background:#5E65F4;color:#fff;display:grid;place-items:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>Who does what</li><li style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#63615F;text-decoration:line-through"><span style="width:22px;height:22px;border-radius:50%;background:#5E65F4;color:#fff;display:grid;place-items:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>How we split income</li><li style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#272625"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #272625;color:#272625;display:grid;place-items:center;flex:none;font-size:11px;font-weight:600">3</span>Sign the pact<span style="margin-left:auto;font-size:11.5px;font-weight:600;color:#272625">Now</span></li></ul>
+<p style="font-size:12.5px;font-weight:600;color:#63615F;margin-top:32px">Live notes</p>
+<ul style="margin-top:14px;display:flex;flex-direction:column;gap:18px">
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="3"><li class="in" style="display:flex;gap:10px"><span style="width:24px;height:24px;border-radius:50%;background:{{n.bg}};color:{{n.fg}};display:grid;place-items:center;font-size:10.5px;font-weight:700;flex:none">{{n.l}}</span><span><span style="font-size:13.5px;line-height:19px;display:block">{{n.t}}</span><span style="font-size:11.5px;color:#63615F;margin-top:2px;display:block">{{n.time}}</span></span></li></sc-for>
+</ul>
+<p style="font-size:12px;color:#63615F;margin-top:20px;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg>Writing as you talk…</p><div style="margin-top:28px;display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:16px;background:#EDFE75"><jr-head plain="1" size="44" state="idle" anim=""></jr-head><p style="font-size:14px;line-height:21px;font-weight:450;color:#16171D">Once all three of you sign, I’ll send everyone a copy and pin it in the Library.</p></div></aside>
+<div style="position:absolute;left:28px;bottom:30px;color:#4A4947;font-size:13px;font-variant-numeric:tabular-nums">22:14</div>
+<div style="position:absolute;left:524px;bottom:20px;transform:translateX(-50%);display:flex;gap:10px">
+  <button class="ib" aria-label="Mute" style="background:#FFFFFF;border-color:#D5D5D5;color:#272625;width:44px;height:44px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+  <button class="ib" aria-label="Camera" style="background:#FFFFFF;border-color:#D5D5D5;color:#272625;width:44px;height:44px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg></button>
+  <button class="ib" aria-label="Share screen" style="background:#FFFFFF;border-color:#D5D5D5;color:#272625;width:44px;height:44px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"></path></svg></button>
+  <a href="S18-Dafna-discover.dc.html" class="btn" style="height:44px;background:#fff;color:#272625">End call</a>
+</div>
+<a id="kprev" href="S16-Team-formed.dc.html" aria-hidden="true" tabindex="-1" style="display:none">prev</a><a id="knext" href="S18-Dafna-discover.dc.html" aria-hidden="true" tabindex="-1" style="display:none">next</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { n: 1  }; }
+  componentDidMount(){ const N=[{"l": "R", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Roni leads the app and sensor logic. Tal owns the food tests.", "time": "18:34"}, {"l": "M", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Maya: 40/30/30, since I started it and I\u2019ll run the tests in flats.", "time": "18:41"}, {"l": "T", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Any change to the split needs all three, in writing.", "time": "18:47"}, {"l": "M", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Tal signed. Roni signed. Maya is signing now.", "time": "18:52"}].length; const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; if(rm){this.setState({n:N});return;} this.iv=setInterval(()=>{ if(this.state.n>=N){clearInterval(this.iv); this.t=setTimeout(()=>this.setState({m:1}),1400); return;} this.setState({n:this.state.n+1}); },1500); }
+  componentWillUnmount(){ clearTimeout(this.t); clearInterval(this.iv); }
+  renderVals(){ const all=[{"l": "R", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Roni leads the app and sensor logic. Tal owns the food tests.", "time": "18:34"}, {"l": "M", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Maya: 40/30/30, since I started it and I\u2019ll run the tests in flats.", "time": "18:41"}, {"l": "T", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Any change to the split needs all three, in writing.", "time": "18:47"}, {"l": "M", "bg": "#E8E8E8", "fg": "#4A4947", "t": "Tal signed. Roni signed. Maya is signing now.", "time": "18:52"}]; return { notes: all.slice(0,this.state.n) , sT: this.state.n>=4?1:0, sR: this.state.n>=4?1:0, sM: this.state.m?1:0 }; }
+}
+</script>
+</body>
+</html>
